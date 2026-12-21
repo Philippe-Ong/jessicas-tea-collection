@@ -16,6 +16,7 @@ var d=document.querySelector("#product_detail"),t=d&&tee(location.pathname);
 if(t&&!d.dataset.jtc){d.dataset.jtc=1;var h=d.querySelector("h1"),i=d.querySelector(".product_detail_img");if(h){var c=el("span","jtc-cn",t.cn);c.lang="zh";h.before(c)}
 if(i)leer(i,function(){var w=i.closest(".o_product_detail_img_wrapper");w.classList.add("jtc-gross");w.appendChild(etikett(t,1.7));w.appendChild(siegel(t))})}
 preis(document);
+var g=document.querySelector("#o_wsale_product_cta_section small.text-muted");if(g&&/30-Tage/.test(g.textContent))g.innerHTML='Versand jeweils am Mittwoch. <a href="/bestellung-versand">Bestellung und Versand</a>';
 var f=document.querySelector("#footer");if(f&&!f.textContent.trim()&&!document.querySelector(".jtc-fuss")){var x=el("div","jtc-fuss");x.innerHTML='<div><img src="'+C+'logo.webp" alt="JT Collection"><p>TCM Jessica Huang<br>Löwencenter, 5. Stock<br>Zürichstrasse 7<br>6004 Luzern</p><p><a href="mailto:info@jessicasteacollection.ch">info@jessicasteacollection.ch</a><a href="tel:+41787164303">078 716 43 03</a><a href="/infokasten">Infokasten</a><a href="/allergie-hinweis">Allergie-Hinweis</a></p><p><a href="/bestellung-versand">Bestellung und Versand</a><a href="/ruckgabe">Rückgabe</a><a href="/agb">AGB</a><a href="/datenschutz">Datenschutz</a><a href="/impressum">Impressum</a></p><p>Unsere Tees sind Lebensmittel und ersetzen keine ärztliche oder therapeutische Behandlung.</p></div>';f.before(x)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",los);else los();
