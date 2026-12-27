@@ -180,6 +180,8 @@ S = {
 "TCM ist für mich": ("Pour moi, la MTC n'est pas une médecine étrangère et exotique, mais une sagesse humaine et intemporelle. Et le thé en est l'expression la plus douce et la plus accessible : la MTC à boire.", "For me, TCM is not a foreign, exotic medicine but a timeless, human wisdom. And tea is its gentlest, most accessible expression – TCM to drink.", "Per me la MTC non è una medicina straniera ed esotica, ma una saggezza umana e senza tempo. E il tè ne è l'espressione più dolce e accessibile: la MTC da bere."),
 },
 "geschenke": {
+"Botschaftskarten": ("Cartes à message", "Message cards", "Biglietti con messaggio"),
+"Neun Motive zur Auswahl.": ("Neuf motifs au choix.", "Nine designs to choose from.", "Nove motivi a scelta."),
 "Tee-Geschenke &amp; kleine": ("Coffrets de thé &amp; petites attentions", "Tea gifts &amp; little treats", "Regali di tè &amp; piccoli pensieri"),
 "Blüten und Früchte": ("Fleurs et fruits", "Flowers and fruit", "Fiori e frutta"),
 "Für jemanden, der": ("Pour une personne qui aime les arômes floraux, les fleurs de rose rouge ou les fleurs de jasmin sont idéales. Pour les amateurs de fruits, l'infusion fraise-fruit de la passion se marie bien avec le thé mangue-citron parfumé.", "For someone who loves floral aromas, the red rose blossoms or the jasmine blossoms are a good choice. If they prefer fruity flavours, you can combine the strawberry and passion fruit tea with the mango and fragrant lemon tea.", "Per chi ama gli aromi floreali sono indicati i fiori di rosa rossa o i fiori di gelsomino. Per chi preferisce il fruttato, può abbinare il tè alla fragola e frutto della passione al tè al mango e limone profumato."),
@@ -282,4 +284,15 @@ S = {
 "Kein Rückgaberecht": ("Il n'existe pas de droit de retour pour les produits ouverts ou utilisés, les préférences de goût (« ne plaît pas », « n'a pas bon goût »), les intolérances ou allergies individuelles, ni pour les attentes personnelles.", "There is no right of return for opened or used products, matters of taste (“don't like it”, “doesn't taste good”), individual intolerances or allergies, or personal expectations.", "Non sussiste alcun diritto di reso per prodotti aperti o usati, preferenze di gusto («non piace», «non è buono»), intolleranze o allergie individuali, né per aspettative personali."),
 "Vielen Dank für Ihr Verständnis": ("Merci de votre compréhension et de votre confiance en Jessica's Tea Collection.", "Thank you for your understanding and your trust in Jessica's Tea Collection.", "Grazie per la comprensione e per la fiducia in Jessica's Tea Collection."),
 },
+}
+# Titel und Beschrieb für Suchmaschinen: (deutsch, fr, en, it)
+META_TITEL = {
+"startseite": ("Jessica's Tea Collection | TCM zum Trinken", "Jessica's Tea Collection | La MTC à boire", "Jessica's Tea Collection | TCM to drink", "Jessica's Tea Collection | La MTC da bere"),
+"finde-deinen-tee": ("Finden Sie Ihren Tee | Jessica's Tea Collection", "Trouvez votre thé | Jessica's Tea Collection", "Find your tea | Jessica's Tea Collection", "Trovi il suo tè | Jessica's Tea Collection"),
+"uber-mich": ("Über mich | Jessica's Tea Collection", "À propos de moi | Jessica's Tea Collection", "About me | Jessica's Tea Collection", "Chi sono | Jessica's Tea Collection"),
+"teewissen": ("Teewissen | Jessica's Tea Collection", "L'univers du thé | Jessica's Tea Collection", "Tea knowledge | Jessica's Tea Collection", "Il mondo del tè | Jessica's Tea Collection"),
+}
+META_TEXT = {
+"startseite": ("Tees in kleiner Menge und hoher Qualität, ausgewählt von Jessica Huang, TCM-Therapeutin in Luzern.", "Des thés de haute qualité en petites quantités, choisis par Jessica Huang, thérapeute en MTC à Lucerne.", "High-quality teas in small quantities, selected by Jessica Huang, TCM therapist in Lucerne.", "Tè di alta qualità in piccole quantità, scelti da Jessica Huang, terapista MTC a Lucerna."),
+"finde-deinen-tee": ("Worauf haben Sie heute Lust? Entdecken Sie Ihren persönlichen Teegenuss.", "De quoi avez-vous envie aujourd'hui ? Découvrez le thé qui vous correspond.", "What are you in the mood for today? Discover the tea that suits you.", "Di cosa ha voglia oggi? Scopra il tè più adatto a lei."),
 }
