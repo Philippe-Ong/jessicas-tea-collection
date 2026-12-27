@@ -1,27 +1,56 @@
-<style id="jtc-info-stil">.jtc-info{background:#fff!important;padding:clamp(40px,5vw,72px) 0 88px!important;font:400 19px/1.55 "Alegreya Sans",sans-serif;color:#13261d}.jtc-info .jtc-info-container{max-width:none;width:min(1280px,100% - 48px);padding:0}.jtc-info h1,.jtc-info h2,.jtc-info h3{font-family:"Shippori Mincho B1",serif!important;font-weight:600;color:#13261d!important;letter-spacing:-.01em;text-wrap:balance}.jtc-info h1{font-size:clamp(36px,6vw,84px)!important;line-height:1;margin-bottom:32px!important}.jtc-info .info-section{border:0!important;border-top:1px solid #cbd5c9!important;border-radius:0!important;padding:44px 0 20px!important;margin:0!important;scroll-margin-top:90px}.jtc-info .info-section h2{font-size:clamp(28px,3.2vw,44px)!important;line-height:1.15;max-width:24ch;margin-bottom:22px!important}.jtc-info .info-section h3{font-size:25px!important}.jtc-info .info-section p,.jtc-info li{max-width:62ch}.jtc-info .jtc-info-pill{border:0;border-radius:4px;background:#edf1ea;color:#13261d;font-size:18px;padding:10px 18px}.jtc-info .jtc-info-pill:hover{background:#03251a;color:#fff}.jtc-info .tcm-questions{background:#edf1ea!important;border-radius:4px!important;max-width:720px;padding:20px 24px!important}.jtc-info li:before{color:#23636a!important}.jtc-info .energy-card{background:#edf1ea!important;border:0!important;border-radius:4px!important;padding:20px!important}.jtc-info .energy-content p{font-size:18px!important}.jtc-info .energy-badge{border-radius:4px!important;background:#03251a!important;font-size:16px!important;letter-spacing:0!important;text-transform:none!important;min-width:132px}.jtc-info .energy-badge--waermend{background:#b13c17!important}.jtc-info .energy-badge--kuehlend{background:#23636a!important}.jtc-info .example,.jtc-info .hinweis-text{color:#4a5b51!important;font-style:normal!important}.jtc-info .metaphor{color:#23636a!important;font-style:normal!important}.jtc-info .info-section a{color:#23636a}</style>
 <script id="jtc-skript">
 (function(){
-var T="k绿茶|k白茶|w红茶|w普洱茶|n乌龙茶|n抹茶|n龙眼|w红枣|n枸杞子|n山楂|k荷叶|n乌梅|n木瓜 无花果 黑枸杞|n柠檬 西瓜 蝶豆花|n木瓜 柠檬 无花果|n山楂 无花果 洛神花 陈皮 荷叶|n火龙果 橙子 柠檬 哈密瓜|k菊花|n玫瑰花|k洛神花|n茉莉花茶|n茉莉龙珠|n桂花|k桑叶|k蒲公英|n陈皮|n大麦茶|k金银花|n甘草|w生姜|w桂枝|k菊花枸杞茶|w生姜红枣茶|w生姜红糖茶|n菊花红枣茶|n玫瑰菊花茶|w人参茶|w人参茶颗粒|n红枣片 龙眼 枸杞 红糖|n酸梅红糖茶|n菊花普洱茶球|n百合普洱茶球|n金菊普洱茶球|n万寿菊普洱茶球|n康乃馨普洱茶球|n香石花普洱茶球|n千日红普洱茶球|n牡丹花普洱茶球|n洋蓟|n鼠尾草|n荨麻|w维多利亚红茶|n龙眼养心茶|n桂花特调|n花普洱茶组合|n红糖|n茶包袋|n茶滤袋".split("|"),Z={k:"凉",n:"平",w:"温"},C="https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/",F={69:"gruen",86:"ju_hua_im_glas",87:"rosentee",100:"goji"};
+"use strict";
+// Je Produkt (ID 69 bis 126): Natur (k kühl, n neutral, w warm) und die Symbole der Zutaten
+var T="kteeblatt|kknospe|wteeblatt|wkuchen|noolong|nmatcha|nlongan|wdattel|ngoji|nweissdorn|klotusblatt|npflaume|npapaya feige goji|nzitrone wassermelone wicke|npapaya zitrone feige|nweissdorn feige hibiskus mandarinschale lotusblatt|ndrachenfrucht orange zitrone melone|kchrysantheme|nrose|khibiskus|njasmin|nperle|nosmanthus|kmaulbeerblatt|kloewenzahn|nmandarinschale|ngerste|kgeissblatt|nsuessholz|wingwer|wzimt|kchrysantheme goji|wingwer dattel|wingwer zucker|nchrysantheme dattel|nchrysantheme rose|wginseng teebeutel|wginseng granulat|ndattel longan goji zucker|npflaume zucker|nchrysantheme kugel|nlilie kugel|ngoldchrysantheme kugel|ntagetes kugel|nnelke kugel|nstrandflieder kugel|ngomphrena kugel|npfingstrose kugel|nartischocke|nsalbei|nbrennnessel|wtasse|nlongan|nosmanthus|npfingstrose chrysantheme kugel|nzucker|nteebeutel|nfilter".split("|"),NATUR={k:"kuehl",n:"neutral",w:"warm"},FOTO="https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/",F={69:"gruen",86:"ju_hua_im_glas",87:"rosentee",100:"goji"};
+var FUSS="<div>\n<div><img src=\"https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/logo.webp\" alt=\"\"/><h2>Jessica's Tea Collection<\/h2><p>Löwencenter, 5. Stock<br/>Zürichstrasse 7<br/>6004 Luzern<br/>Schweiz<\/p><\/div>\n<div><h2>Kontakt<\/h2><ul><li>E-Mail: <a href=\"mailto:info@jessicasteacollection.ch\">info@jessicasteacollection.ch<\/a><\/li><li>Telefon: <a href=\"tel:+41787164303\">078 716 43 03<\/a><\/li><li>WhatsApp: <a href=\"https://wa.me/41787164303\" target=\"_blank\" rel=\"noopener\">wa.me/41787164303<\/a><\/li><\/ul><\/div>\n<div><h2>Informationen<\/h2><ul><li><a href=\"/teewissen\">Teewissen<\/a><\/li><li><a href=\"/allergie-hinweis\">Allergie-Hinweise<\/a><\/li><li><a href=\"/bestellung-versand\">Bestellung, Zahlung und Versand<\/a><\/li><li><a href=\"/abholung\">Abholung<\/a><\/li><li><a href=\"/treueprogramm\">Treueprogramm<\/a><\/li><li><a href=\"/ruckgabe\">Rückgabe<\/a><\/li><li><a href=\"/agb\">AGB<\/a><\/li><li><a href=\"/datenschutz\">Datenschutz<\/a><\/li><li><a href=\"/impressum\">Impressum<\/a><\/li><\/ul><\/div>\n<div><h2>Hinweis<\/h2><p>Unsere Tees sind Lebensmittel und ersetzen keine ärztliche oder therapeutische Behandlung.<\/p><\/div>\n<\/div>",CHARAKTER="<section class=\"jtc charakter\" aria-label=\"Traditioneller Teecharakter\"><h2>Traditioneller Teecharakter<\/h2><ol><li class=\"heiss\"><span class=\"sy sy-heiss\" aria-hidden=\"true\"><\/span><span>Heiss<\/span><\/li><li class=\"warm\"><span class=\"sy sy-warm\" aria-hidden=\"true\"><\/span><span>Warm<\/span><\/li><li class=\"neutral\"><span class=\"sy sy-neutral\" aria-hidden=\"true\"><\/span><span>Neutral<\/span><\/li><li class=\"kuehl\"><span class=\"sy sy-kuehl\" aria-hidden=\"true\"><\/span><span>Kühl<\/span><\/li><li class=\"kalt\"><span class=\"sy sy-kalt\" aria-hidden=\"true\"><\/span><span>Kalt<\/span><\/li><\/ol><\/section>";
+var DAUER=30000; // Zeit bis zum nächsten Tee im Karussell, zusammen mit "30s" im Stil ändern
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
-function tee(u){var m=/-(\d+)(?:[?#].*)?$/.exec(u||"");return m&&T[m[1]-69]?{id:+m[1],n:T[m[1]-69][0],cn:T[m[1]-69].slice(1)}:null}
-function etikett(t,k){var e=el("span","jtc-e "+t.n),w=t.cn.split(" "),n=Math.max.apply(0,w.map(function(x){return x.length}));
-if(F[t.id]){var i=el("img");i.src=C+F[t.id]+".webp";i.alt="";e.appendChild(i)}else{var b=el("b","",w.join("\n"));b.lang="zh";b.setAttribute("aria-hidden","true");b.style.fontSize=Math.round(Math.min(230/n,170/w.length,112)*k)+"px";e.appendChild(b)}return e}
-function siegel(t){var s=el("span","jtc-s "+t.n,Z[t.n]);s.setAttribute("aria-hidden","true");return s}
-function leer(i,f){var u=i.getAttribute("src")||"";if(/image_\d+/.test(u))fetch(u.replace(/image_\d+/,"image_128")).then(function(r){if(/placeholder/.test(r.headers.get("content-disposition")||""))f()})}
-function preis(r){r.querySelectorAll(".product_price").forEach(function(p){var v=p.querySelector(".oe_currency_value");if(v&&parseFloat(v.textContent.replace(",","."))===0&&!p.dataset.jtc){p.dataset.jtc=1;p.replaceChildren(el("span","jtc-folgt","Preis folgt"));
+function tee(u){var m=/-(\d+)(?:[?#].*)?$/.exec(u||""),x=m&&T[m[1]-69];return x?{id:+m[1],n:x[0],sy:x.slice(1).split(" ")}:null}
+function sy(n){return el("span","sy sy-"+n)}
+function etikett(t){var e=el("span","jtc-e "+t.n);
+if(F[t.id]){var i=el("img");i.src=FOTO+F[t.id]+".webp";i.alt="";e.appendChild(i)}
+else{var b=el("span","bildchen z"+t.sy.length);b.setAttribute("aria-hidden","true");t.sy.forEach(function(n){b.appendChild(sy(n))});e.appendChild(b)}return e}
+function siegel(t){var s=el("span","jtc-s "+t.n);s.setAttribute("aria-hidden","true");s.appendChild(sy(NATUR[t.n]));return s}
+// ruft f auf, wenn das Produkt in Odoo noch kein eigenes Foto hat, sonst g
+function leer(u,f,g){fetch(u).then(function(r){if(/placeholder/.test(r.headers.get("content-disposition")||""))f();else if(r.ok&&g)g()}).catch(function(){})}
+function bildLeer(i,f){var u=i.getAttribute("src")||"";if(/image_\d+/.test(u))leer(u.replace(/image_\d+/,"image_128"),f)}
+function preis(){document.querySelectorAll(".product_price").forEach(function(p){var v=p.querySelector(".oe_currency_value");
+if(v&&parseFloat(v.textContent.replace(",","."))===0&&!p.dataset.jtc){p.dataset.jtc=1;p.replaceChildren(el("span","jtc-folgt","Preis folgt"));
 var c=p.closest(".oe_product_cart,#product_details");if(c)c.querySelectorAll(".o_wsale_product_btn_primary,#add_to_cart_wrap").forEach(function(x){x.style.setProperty("display","none","important")})}})}
-function los(){
-document.querySelectorAll(".oe_product").forEach(function(p){var a=p.querySelector(".oe_product_image_link"),t=a&&tee(a.getAttribute("href"));if(!t||a.dataset.jtc)return;a.dataset.jtc=1;a.appendChild(siegel(t));var i=a.querySelector("img");
-if(i)leer(i,function(){a.appendChild(etikett(t,1))})});
-var d=document.querySelector("#product_detail"),t=d&&tee(location.pathname);
-if(t&&!d.dataset.jtc){d.dataset.jtc=1;var h=d.querySelector("h1");if(h){var c=el("span","jtc-cn",t.cn);c.lang="zh";h.before(c)}}
-var i=t&&d.querySelector(".product_detail_img");if(i&&!i.dataset.jtc){i.dataset.jtc=1;leer(i,function(){var w=i.closest(".o_product_detail_img_wrapper");w.classList.add("jtc-gross");w.appendChild(etikett(t,1.7));w.appendChild(siegel(t))})}
-preis(document);
-var k=document.querySelector(".jtc-info-container");if(k&&!k.querySelector("h1"))k.prepend(el("h1","","Infokasten"));
-var g=document.querySelector("#o_wsale_product_cta_section small.text-muted");if(g&&/30-Tage/.test(g.textContent))g.innerHTML='Versand jeweils am Mittwoch. <a href="/bestellung-versand">Bestellung und Versand</a>';
-var f=document.querySelector("#footer");if(f&&!f.textContent.trim()&&!document.querySelector(".jtc-fuss")){var x=el("div","jtc-fuss");x.innerHTML='<div><img src="'+C+'logo.webp" alt="JT Collection"><p>TCM Jessica Huang<br>Löwencenter, 5. Stock<br>Zürichstrasse 7<br>6004 Luzern</p><p><a href="mailto:info@jessicasteacollection.ch">info@jessicasteacollection.ch</a><a href="tel:+41787164303">078 716 43 03</a><a href="/infokasten">Infokasten</a><a href="/allergie-hinweis">Allergie-Hinweis</a></p><p><a href="/bestellung-versand">Bestellung und Versand</a><a href="/ruckgabe">Rückgabe</a><a href="/agb">AGB</a><a href="/datenschutz">Datenschutz</a><a href="/impressum">Impressum</a></p><p>Unsere Tees sind Lebensmittel und ersetzen keine ärztliche oder therapeutische Behandlung.</p></div>';f.before(x)}
-}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",los);else los();
+function shop(){document.querySelectorAll(".oe_product").forEach(function(p){var a=p.querySelector(".oe_product_image_link"),t=a&&tee(a.getAttribute("href"));if(!t||a.dataset.jtc)return;
+a.dataset.jtc=1;a.appendChild(siegel(t));var i=a.querySelector("img");if(i)bildLeer(i,function(){a.appendChild(etikett(t))})});
+document.querySelectorAll(".js_attributes .form-check-label").forEach(function(l){var n={"Heiss":"heiss","Warm":"warm","Neutral":"neutral","Kühl":"kuehl","Kalt":"kalt"}[l.textContent.trim()];
+if(n&&!l.querySelector(".sy")){var s=sy(n);s.setAttribute("aria-hidden","true");l.appendChild(s)}})}
+function produkt(){var d=document.querySelector("#product_detail"),t=d&&tee(location.pathname);if(!t)return;
+var i=d.querySelector(".product_detail_img");if(i&&!i.dataset.jtc){i.dataset.jtc=1;bildLeer(i,function(){var w=i.closest(".o_product_detail_img_wrapper");w.classList.add("jtc-gross");w.appendChild(etikett(t));w.appendChild(siegel(t))})}
+var g=document.querySelector("#o_wsale_product_cta_section small.text-muted");if(g&&/30-Tage/.test(g.textContent))g.innerHTML='Versand jeden Montag. <a href="/bestellung-versand">Bestellung, Zahlung und Versand<\/a>';
+if(t.id<124&&!document.querySelector("#jtc-charakter")){var v=document.querySelector("#product_full_spec")||d,c=el("section");c.id="jtc-charakter";c.innerHTML='<div class="container">'+CHARAKTER+"<\/div>";
+c.querySelectorAll("li").forEach(function(l){if(!l.classList.contains(NATUR[t.n]))l.classList.add("blass")});v.after(c)}}
+function fuss(){var f=document.querySelector("#footer");if(f&&!f.textContent.trim()&&!document.querySelector(".jtc-fuss")){var x=el("div","jtc-fuss");x.innerHTML=FUSS;f.before(x)}}
+// Karussell der Startseite: alle 30 Sekunden ein Tee weiter, Pfeile, Pause, Halt beim Darüberfahren
+function karussell(){var w=document.querySelector(".jtc .auswahl"),s=w&&w.querySelector(".schiene");if(!s||s.dataset.jtc||document.body.classList.contains("editor_enable"))return;s.dataset.jtc=1;
+var karten=[].slice.call(s.children),ende=karten.length,pos=0,runde=0,zeit=0,zuletzt=Date.now(),fest=false,pause=false,drauf=false,frist=w.querySelector(".frist span"),knopf=w.querySelector('[data-tat="pause"]');
+karten.slice(0,4).forEach(function(k){s.appendChild(k.cloneNode(true))});var alle=[].slice.call(s.children);
+function foto(k){if(k.dataset.foto)return;k.dataset.foto=1;var u="/web/image/product.template/"+k.dataset.id+"/image_";
+leer(u+"128",function(){},function(){var e=k.querySelector(".etikett"),i=el("img","voll");i.alt="";i.onload=function(){e.querySelectorAll("img:not(.voll),.bildchen").forEach(function(x){x.remove()});e.prepend(i)};i.src=u+"512"})}
+function zeig(gleiten){var n=+getComputedStyle(s.parentNode).getPropertyValue("--n")||4;s.classList.toggle("gleitet",gleiten);s.style.setProperty("--pos",pos);
+alle.forEach(function(k,i){var da=i>=pos&&i<pos+n;k.tabIndex=da?0:-1;k.setAttribute("aria-hidden",da?"false":"true");if(i>=pos&&i<=pos+n)foto(k)})}
+function zustand(){w.classList.add("laeuft");w.classList.toggle("steht",pause);w.classList.toggle("drauf",drauf);knopf.setAttribute("aria-label",pause?"Automatischen Wechsel starten":"Automatischen Wechsel anhalten")}
+function schieben(r){if(fest)return;fest=true;zeit=0;
+function los(z){pos=z;runde++;zeig(true);frist.className=runde%2?"b":"a";setTimeout(function(){if(pos===ende){pos=0;zeig(false)}setTimeout(function(){fest=false},60)},720)}
+if(r<0&&pos===0){pos=ende;zeig(false);setTimeout(function(){los(ende-1)},60)}else los(pos+r)}
+frist.className="a";zeig(false);zustand();
+w.querySelector('[data-tat="vor"]').onclick=function(){schieben(1)};w.querySelector('[data-tat="zurueck"]').onclick=function(){schieben(-1)};knopf.onclick=function(){pause=!pause;zustand()};
+var f=s.parentNode;f.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch"){drauf=true;zustand()}});f.addEventListener("pointerleave",function(){drauf=false;zustand()});
+addEventListener("resize",function(){zeig(false)});
+setInterval(function(){var j=Date.now();if(!pause&&!drauf)zeit+=j-zuletzt;zuletzt=j;if(zeit>=DAUER)schieben(1)},250)}
+// Link auf eine Rubrik (#fruchtig) öffnet sie
+function rubrik(){var d=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView()}}
+function los(){shop();produkt();preis();fuss();karussell()}
+function start(){los();rubrik()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+addEventListener("load",rubrik);addEventListener("hashchange",rubrik);
 new MutationObserver(function(m){if(m.some(function(x){return x.addedNodes.length}))los()}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>

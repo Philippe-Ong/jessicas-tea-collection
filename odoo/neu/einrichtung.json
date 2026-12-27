@@ -1,0 +1,221 @@
+{
+ "kategorien": {
+  "Klassische Tees": [
+   69,
+   70,
+   71,
+   72,
+   73,
+   120
+  ],
+  "Matcha": [
+   74
+  ],
+  "Uralte Teebäume & Teegeschichten": [],
+  "Mini-Teekuchen & Dragon Balls": [
+   90,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   123
+  ],
+  "Blüten-, Früchte- & Kräutertees": [
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   86,
+   87,
+   88,
+   89,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   117,
+   118,
+   119,
+   121,
+   122
+  ],
+  "Gefriergetrocknete Früchtetees": [
+   81,
+   82,
+   83,
+   84,
+   85
+  ],
+  "Make your own Tea": [],
+  "Zubehör": [
+   124,
+   125,
+   126
+  ]
+ },
+ "lust": {
+  "Ein genussvoller Start in den Morgen": [
+   69,
+   71,
+   120,
+   74,
+   73
+  ],
+  "Fruchtiger Teegenuss": [
+   81,
+   83,
+   85,
+   82,
+   84,
+   75,
+   76,
+   77
+  ],
+  "Duftende Blütenaromen": [
+   86,
+   87,
+   89,
+   90,
+   91,
+   104,
+   116,
+   113
+  ],
+  "Würzig & aromatisch": [
+   99,
+   98,
+   102,
+   94,
+   118
+  ],
+  "Mild & fein": [
+   70,
+   97,
+   122,
+   115
+  ],
+  "Kräftig & intensiv": [
+   71,
+   72,
+   74,
+   120
+  ],
+  "Erfrischender Teegenuss": [
+   69,
+   88,
+   100,
+   82,
+   80
+  ],
+  "Eine gemütliche Auszeit": [
+   121,
+   101,
+   95,
+   110,
+   114
+  ],
+  "Tee nach fünf Jahreszeiten": []
+ },
+ "alte_kategorien": {
+  "klassische-tees-12": [
+   69,
+   70,
+   71,
+   72,
+   73,
+   74
+  ],
+  "fruchte-qi-tees-13": [
+   75,
+   76,
+   77,
+   78,
+   79,
+   80
+  ],
+  "fruchtemischungen-14": [
+   81,
+   82,
+   83,
+   84,
+   85
+  ],
+  "blutentees-15": [
+   86,
+   87,
+   88,
+   89,
+   90,
+   91
+  ],
+  "krautertees-16": [
+   92,
+   93,
+   94,
+   95,
+   96,
+   97
+  ],
+  "warmende-wurzeln-zweige-17": [
+   98,
+   99,
+   100
+  ],
+  "exklusive-mischungen-premium-18": [
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108
+  ],
+  "bluten-pu-erh-kugeln-19": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116
+  ],
+  "schweizer-klassiker-20": [
+   117,
+   118,
+   119
+  ],
+  "premium-spezial-21": [
+   120,
+   121,
+   122,
+   123
+  ],
+  "zubehor-22": [
+   124,
+   125,
+   126
+  ]
+ }
+}
