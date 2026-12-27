@@ -12,6 +12,7 @@
 
 - **jsDelivr verweigert grosse Pakete (403), das ganze Repository ist zu gross.** `stil.css` und `symbole.css` kommen darum aus dem kleinen Commit `72fcdca`, der nur diese Dateien und `odoo/fotos/web` enthält. Nach einer Änderung einen neuen kleinen Commit dieser Art anlegen (`git commit-tree`), mit `git merge -s ours` anhängen, die Adresse in `kopf.html` und in Odoo anpassen und die Adresse wirklich abrufen.
 - Seiten in Odoo: 26 Startseite, 27 Finden Sie Ihren Tee, 28 Über mich, 29 bis 34 Rechtliches, 36 Teewissen, 37 Geschenke, 38 Treueprogramm, 39 Abholung. `/infokasten` leitet auf `/teewissen` um.
+- Botschaftskarte: Produkt 265, Attribut «Motiv» 13, Werte 28 bis 36 (Motive 1 bis 9). `KARTE=265` in `fuss.html` verlinkt die Karten auf `/geschenke`; `jtc-karte-stil` in `kopf.html` zeigt die Karte ganz statt quadratisch beschnitten.
 - Kategorien: 12, 23 (Matcha), 24 (Uralte Teebäume, leer), 19, 15, 14, 25 (Make your own Tea, leer), 22. Leere Kategorien zeigt Odoo nicht (404), ihre Schubladen führen darum auf `/shop` und wechseln von selbst, sobald ein Tee darin veröffentlicht ist.
 - Attribut 9 Teecharakter, 11 «Worauf haben Sie heute Lust?», 10 Empfindung ausgeblendet, Zeilen archiviert.
 - **Alles über einen Tee kommt aus seinem Produktblatt**, es gibt keine Listen mit Produktnummern mehr. Teecharakter = Attribut 9, Lust = Attribut 11, Jahreszeit = Attribut 12 (je Wert eine eigene Zeile, sonst muss die Kundschaft wählen). Stern = zuerst im Karussell. Kategorie 22 = Zubehör, kommt nicht ins Karussell.
