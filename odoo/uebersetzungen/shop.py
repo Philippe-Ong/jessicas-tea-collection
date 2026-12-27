@@ -1,5 +1,6 @@
 """Übersetzungen der Produktblätter, Menüs, Kategorien und Filter: deutscher Text, dann fr, en, it."""
 NAMEN = {
+"Botschaftskarte": ("Carte à message", "Message card", "Biglietto con messaggio"),
 "Chrysanthemenblüten": ("Fleurs de chrysanthème", "Chrysanthemum flowers", "Fiori di crisantemo"),
 "Rote Rosenblüten": ("Fleurs de rose rouge", "Red rose blossoms", "Fiori di rosa rossa"),
 "Amerikanischer Ginseng": ("Ginseng américain", "American ginseng", "Ginseng americano"),
@@ -86,6 +87,7 @@ ATTRIBUTE = {
 "Teecharakter": ("Caractère du thé", "Tea character", "Carattere del tè"),
 "Worauf haben Sie heute Lust?": ("De quoi avez-vous envie aujourd'hui ?", "What are you in the mood for today?", "Di cosa ha voglia oggi?"),
 "Jahreszeit": ("Saison", "Season", "Stagione"),
+"Motiv": ("Motif", "Design", "Motivo"),
 }
 WERTE = {
 "Heiss": ("Chaud", "Hot", "Caldo"),

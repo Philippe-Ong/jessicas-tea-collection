@@ -21,7 +21,7 @@ IDS = {"startseite": (26, 4050), "finde-deinen-tee": (27, 4051), "uber-mich": (2
 NAMEN = {
     "website.menu": {4: "Startseite", 13: "Alle Tees", 14: "Finden Sie Ihren Tee", 15: "Teewissen", 10: "Über mich"},
     "product.public.category": {12: "Klassische Tees", 23: "Matcha", 24: "Uralte Teebäume & Teegeschichten", 19: "Mini-Teekuchen & Dragon Balls", 15: "Blüten-, Früchte- & Kräutertees", 14: "Gefriergetrocknete Früchtetees", 25: "Make your own Tea", 22: "Zubehör"},
-    "product.attribute": {9: "Teecharakter", 11: "Worauf haben Sie heute Lust?", 12: "Jahreszeit"},
+    "product.attribute": {9: "Teecharakter", 11: "Worauf haben Sie heute Lust?", 12: "Jahreszeit", 13: "Motiv"},
     "product.attribute.value": {21: "Heiss", 1: "Warm", 3: "Neutral", 2: "Kühl", 22: "Kalt", 12: "Ein genussvoller Start in den Morgen", 13: "Fruchtiger Teegenuss", 14: "Duftende Blütenaromen", 15: "Würzig & aromatisch", 16: "Mild & fein", 17: "Kräftig & intensiv", 18: "Erfrischender Teegenuss", 19: "Eine gemütliche Auszeit", 20: "Tee nach fünf Jahreszeiten", 23: "Frühling", 24: "Sommer", 25: "Spätsommer", 26: "Herbst", 27: "Winter"},
     "product.tag": {51: "Teebeutel", 52: "Gefriergetrocknete Früchte", 53: "Gepresster Tee", 54: "Loser Tee"},
 }

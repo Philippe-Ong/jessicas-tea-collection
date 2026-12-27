@@ -64,7 +64,7 @@ var f=s.parentNode;f.addEventListener("pointerenter",function(e){if(e.pointerTyp
 addEventListener("resize",function(){zeig(false)});
 setInterval(function(){var j=Date.now();if(!pause&&!drauf)zeit+=j-zuletzt;zuletzt=j;if(zeit>=DAUER)schieben(1)},250)}
 // Botschaftskarten auf /geschenke: Preis und Links kommen aus dem Produktblatt. Der Name des Motivs dort muss dem Alternativtext des Bildes entsprechen
-var KARTE=__ID__;
+var KARTE=265;
 function karten(){var w=document.querySelector(".jtc .motive");if(!w||w.dataset.jtc||document.body.classList.contains("editor_enable"))return;w.dataset.jtc=1;
 fetch(PFAD+"/shop/botschaftskarte-"+KARTE).then(function(r){if(!r.ok)throw 0;return r.text().then(function(h){
 var d=new DOMParser().parseFromString(h,"text/html"),v=d.querySelector("#product_details .oe_currency_value"),n=0;
