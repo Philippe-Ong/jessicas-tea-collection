@@ -27,6 +27,7 @@
 <details t-foreach="LUST" t-as="l" name="lust" t-att-id="ANKER.get(l.id, 'lust-%s' % l.id)"><summary><span t-out="l.name"/><svg class="weiter" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></summary><div class="inhalt">
 <t t-if="l.id == 20"><t t-set="gruppen" t-value="[(z, [x for x in TEES if z.id in x['werte']]) for z in ZEIT]"/>
 <ul class="jahr"><li t-foreach="gruppen" t-as="g"><span t-att-class="'sy sy-'+g[0].name.lower().replace('ä','ae').replace('ü','ue')" aria-hidden="true"/><t t-out="g[0].name"/></li></ul>
+<p t-if="any([g[1] for g in gruppen])">Entdecken Sie meine Empfehlungen für jede Jahreszeit. Mit einem Klick auf den Namen gelangen Sie direkt zum Tee.</p>
 <t t-foreach="gruppen" t-as="g"><t t-if="g[1]"><h3 class="jtc-zeit" t-out="g[0].name"/><ul class="teeliste"><li t-foreach="g[1]" t-as="x"><a t-att-class="N[x['n']][0] if x['n'] else None" t-att-href="x['url']"><t t-if="x['n']"><span t-att-class="'siegel '+N[x['n']][1]" aria-hidden="true"><span t-att-class="'sy sy-'+N[x['n']][2]"/></span></t><t t-out="x['name']"/></a></li></ul></t></t>
 <p t-if="not any([g[1] for g in gruppen])" class="folgt">Zuordnung der Tees folgt</p></t>
 <t t-else=""><t t-set="treffer" t-value="[x for x in TEES if l.id in x['werte']]"/>

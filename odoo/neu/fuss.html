@@ -25,9 +25,10 @@ if(t.f){var i=el("img");i.src=FOTO+t.f+".webp";i.alt="";e.appendChild(i)}
 else{var b=el("span","bildchen z"+t.sy.length);b.setAttribute("aria-hidden","true");t.sy.forEach(function(n){b.appendChild(sy(n))});e.appendChild(b)}return e}
 function aus(){return el("span","jtc-aus","Ausverkauft")}
 function siegel(t){var s=el("span","jtc-s "+t.n);s.setAttribute("aria-hidden","true");s.appendChild(sy(NATUR[t.n]));return s}
-function preis(){document.querySelectorAll(".product_price").forEach(function(p){var v=p.querySelector(".oe_currency_value");
-if(v&&parseFloat(v.textContent.replace(",","."))===0&&!p.dataset.jtc){p.dataset.jtc=1;p.replaceChildren(el("span","jtc-folgt","Preis folgt"));
-var c=p.closest(".oe_product_cart,#product_details");if(c)c.querySelectorAll(".o_wsale_product_btn_primary,#add_to_cart_wrap").forEach(function(x){x.style.setProperty("display","none","important")})}})}
+// Ohne Preis im Produktblatt: «Preis folgt». Odoo lässt den Kauf dann nicht zu (Website-Einstellung prevent_sale) und zeigt auf der Teeseite «Kontaktieren Sie uns»
+function preis(){document.querySelectorAll(".oe_product_cart .product_price,#product_details .product_price").forEach(function(p){if(p.dataset.jtc)return;var v=p.querySelector(".oe_currency_value");
+if(v?parseFloat(v.textContent.replace(",","."))===0:!p.textContent.trim()){p.dataset.jtc=1;p.classList.remove("d-none");p.replaceChildren(el("span","jtc-folgt","Preis folgt"));
+var c=p.closest(".oe_product_cart,#product_details");c.querySelectorAll(".o_wsale_product_btn_primary,#add_to_cart_wrap").forEach(function(x){x.style.setProperty("display","none","important")})}})}
 function shop(){document.querySelectorAll(".oe_product").forEach(function(p){var a=p.querySelector(".oe_product_image_link"),t=a&&tee(a.getAttribute("href"));if(!t||a.dataset.jtc)return;
 a.dataset.jtc=1;if(t.n)a.appendChild(siegel(t));if(t.aus)a.appendChild(aus());if(!t.foto)a.appendChild(etikett(t))});
 document.querySelectorAll(".js_attributes .form-check-label").forEach(function(l){var n={"Heiss":"heiss","Warm":"warm","Neutral":"neutral","Kühl":"kuehl","Kalt":"kalt"}[l.textContent.trim()];
