@@ -4,7 +4,6 @@
 .jtc .teeliste a.h{background:#ecd8cd}.jtc .teeliste a.c{background:#f0f3e2}
 .jtc-aus{position:absolute;left:8px;top:8px;z-index:2;padding:4px 10px;border-radius:4px;background:#13261d;color:#fff;font-size:15px;line-height:1.3}
 .jtc .jtc-zeit{font-size:22px;margin:22px 0 10px}
-.jtc-karte .product_detail_img,.jtc-karte .o_product_detail_img_wrapper img{object-fit:contain!important;background:#fff}
 .motive a{display:block;border-radius:4px}.motive a:hover img,.motive a:focus-visible img{border-color:#13261d!important}
 </style>
 <script id="jtc-skript">
@@ -65,9 +64,7 @@ var f=s.parentNode;f.addEventListener("pointerenter",function(e){if(e.pointerTyp
 addEventListener("resize",function(){zeig(false)});
 setInterval(function(){var j=Date.now();if(!pause&&!drauf)zeit+=j-zuletzt;zuletzt=j;if(zeit>=DAUER)schieben(1)},250)}
 // Botschaftskarten auf /geschenke: Preis und Links kommen aus dem Produktblatt. Der Name des Motivs dort muss dem Alternativtext des Bildes entsprechen
-var KARTE=265;
-// Auf der Teeseite sind Fotos quadratisch beschnitten, Karten sollen ganz zu sehen sein
-function karte(){var d=document.querySelector("#product_detail");if(d&&new RegExp("-"+KARTE+"$").test(location.pathname))d.classList.add("jtc-karte")}
+var KARTE=__ID__;
 function karten(){var w=document.querySelector(".jtc .motive");if(!w||w.dataset.jtc||document.body.classList.contains("editor_enable"))return;w.dataset.jtc=1;
 fetch(PFAD+"/shop/botschaftskarte-"+KARTE).then(function(r){if(!r.ok)throw 0;return r.text().then(function(h){
 var d=new DOMParser().parseFromString(h,"text/html"),v=d.querySelector("#product_details .oe_currency_value"),n=0;
@@ -82,7 +79,7 @@ document.querySelectorAll('input[placeholder="Search..."]').forEach(function(i){
 // Im Französischen steht im Kopf noch die Beispielnummer von Odoo
 document.querySelectorAll("header .o_force_ltr").forEach(function(x){if(x.textContent.indexOf("555-555")<0)return;x.innerHTML="<small>078 716 43 03<\/small>";var v=x.closest("a");if(v)v.href="tel:+41787164303"});
 var c=document.querySelector("#website_cookies_bar");if(!c||c.dataset.jtc)return;c.dataset.jtc=1;var n,i=document.createTreeWalker(c,4);while(n=i.nextNode()){var x=n.data.replace(/\s+/g," ").trim();if(W[x])n.data=" "+W[x]+" "}}
-function los(){reste();shop();produkt();preis();fuss();karussell();karten();karte()}
+function los(){reste();shop();produkt();preis();fuss();karussell();karten()}
 function start(){los();rubrik();daten()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 addEventListener("load",rubrik);addEventListener("hashchange",rubrik);
