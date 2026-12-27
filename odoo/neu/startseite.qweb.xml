@@ -1,77 +1,23 @@
-<t t-set="B" t-value="'https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/'"/><t t-set="N" t-value="{'k':('kuehlend','kuehl','Kühl'),'w':('waermend','warm','Warm'),'n':('neutral','neutral','Neutral')}"/>
+<t t-set="B" t-value="'https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/'"/>
 <div class="jtc">
 <section class="auftakt"><div class="innen"><div><h1>Die Kunst des Teegenusses</h1><p class="motto">Genuss · Qualität · Tradition · Teekultur</p></div><div class="text"><p>Hochwertige Tees in kleinen Portionen, sorgfältig ausgewählt von Jessica Huang, TCM-Therapeutin in Luzern.</p><div class="reihe"><a class="knopf" href="/shop">Alle Tees ansehen</a><a class="knopf hell" href="/finde-deinen-tee">Finden Sie Ihren Tee</a></div></div></div><img class="bild" t-att-src="B+'berge.webp'" width="2400" height="796" alt="Tuschmalerei: grüne Berge im Nebel, eine orange Sonne und ein Boot auf dem See"/></section>
 <section class="schrank"><div class="innen"><div class="oben"><h2>Unser Teeschrank</h2><p>Wie in einer chinesischen Apotheke hat jede Sorte ihre eigene Schublade. Ziehen Sie eine auf.</p></div><div class="faecher">
-<t t-foreach="[('/shop/category/klassische-tees-12','','名茶','Klassische Tees'),
-('/shop/category/matcha-23','','抹茶','Matcha'),
-('/shop','klein','古树茶|与茶故事','Uralte Teebäume &amp; Teegeschichten'),
-('/shop/category/mini-teekuchen-dragon-balls-19','mittel','茶饼|与龙珠','Mini-Teekuchen &amp; Dragon Balls'),
-('/shop/category/bluten-fruchte-krautertees-15','mittel','花果|草本茶','Blüten-, Früchte- &amp; Kräutertees'),
-('/shop/category/gefriergetrocknete-fruchtetees-14','mittel','冻干茶','Gefriergetrocknete Früchtetees'),
+<t t-foreach="[(12,'','名茶','Klassische Tees'),
+(23,'','抹茶','Matcha'),
+(24,'klein','古树茶|与茶故事','Uralte Teebäume &amp; Teegeschichten'),
+(19,'mittel','茶饼|与龙珠','Mini-Teekuchen &amp; Dragon Balls'),
+(15,'mittel','花果|草本茶','Blüten-, Früchte- &amp; Kräutertees'),
+(14,'mittel','冻干茶','Gefriergetrocknete Früchtetees'),
 ('/finde-deinen-tee','mittel','茶性|与五季','Tee nach energetischem Charakter &amp; fünf Jahreszeiten'),
-('/shop','mittel','自配茶','Make your own Tea'),
+(25,'mittel','自配茶','Make your own Tea'),
 ('/contactus','klein','商家专区','Gastronomie &amp; Geschäftskunden'),
-('/geschenke','','茶礼','Tee-Geschenke &amp; kleine Aufmerksamkeiten')]" t-as="f"><a class="fach" t-att-href="f[0]"><span t-att-class="('pinsel '+f[1]).strip()" lang="zh" aria-hidden="true"><t t-foreach="f[2].split('|')" t-as="z"><br t-if="not z_first"/><t t-out="z"/></t></span><span class="name" t-out="f[3]"/><span class="griff" aria-hidden="true"></span></a></t>
+('/geschenke','','茶礼','Tee-Geschenke &amp; kleine Aufmerksamkeiten')]" t-as="f"><a class="fach" t-att-href="f[0] if isinstance(f[0], str) else '/shop/category/%s' % f[0] if request.env['product.template'].search_count([('public_categ_ids','child_of',f[0]),('is_published','=',True)]) else '/shop'"><span t-att-class="('pinsel '+f[1]).strip()" lang="zh" aria-hidden="true"><t t-foreach="f[2].split('|')" t-as="z"><br t-if="not z_first"/><t t-out="z"/></t></span><span class="name" t-out="f[3]"/><span class="griff" aria-hidden="true"></span></a></t>
 </div></div></section>
 <section class="frage"><div class="innen zwei"><img class="hand" t-att-src="B+'giessen.webp'" alt="Eine Hand giesst Chrysanthemen-Tee mit Goji aus einer Glaskanne in kleine Tassen"/><div><h2>Worauf haben Sie heute Lust?</h2><p style="margin-top: 16px">Entdecken Sie Ihren persönlichen Teegenuss.</p><div class="gefuehle">
-<t t-foreach="[('morgen','Ein genussvoller Start in den Morgen'),('fruchtig','Fruchtiger Teegenuss'),('bluete','Duftende Blütenaromen'),('wuerzig','Würzig &amp; aromatisch'),('mild','Mild &amp; fein'),('kraeftig','Kräftig &amp; intensiv'),('erfrischend','Erfrischender Teegenuss'),('auszeit','Eine gemütliche Auszeit'),('jahreszeiten','Tee nach fünf Jahreszeiten')]" t-as="l"><a t-att-href="'/finde-deinen-tee#'+l[0]"><span t-out="l[1]"/><svg class="weiter" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a></t>
+<t t-call="website.jtc_tees" modus="'lustlinks'"/>
 </div></div></div></section>
 <section class="auswahl"><div class="innen"><div class="oben"><h2>Unsere Tee-Empfehlungen</h2><div class="reihe"><div class="steuer" role="group" aria-label="Empfehlungen steuern"><button type="button" data-tat="zurueck" aria-label="Vorheriger Tee"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-tat="pause" aria-label="Automatischen Wechsel anhalten"><svg class="an" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg><svg class="aus" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button type="button" data-tat="vor" aria-label="Nächster Tee"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><a class="knopf hell" href="/shop">Alle Tees entdecken</a></div></div><div class="frist" aria-hidden="true"><span></span></div><div class="fenster"><div class="schiene">
-<t t-foreach="[(100,'chrysantheme-goji-mischung-chrysantheme-goji-mischung','k','Chrysantheme &amp; Goji Mischung','goji.webp'),
-(87,'rosenblueten-rosenbluten','n','Rosenblüten','rosentee.webp'),
-(69,'gruener-tee-gruner-tee','k','Grüner Tee','gruen.webp'),
-(86,'chrysantheme-chrysantheme','k','Chrysantheme','ju_hua_im_glas.webp'),
-(70,'weisser-tee-weisser-tee','k','Weisser Tee','knospe'),
-(71,'schwarzer-tee-schwarzer-tee','w','Schwarzer Tee','teeblatt'),
-(72,'pu-erh-tee-pu-erh-tee','w','Pu-Erh Tee','kuchen'),
-(73,'oolong-tee-oolong-tee','n','Oolong Tee','oolong'),
-(74,'matcha-matcha','n','Matcha','matcha'),
-(75,'longan-longan','n','Longan','longan'),
-(76,'rote-datteln-rote-datteln-jujube','w','Rote Datteln / Jujube','dattel'),
-(77,'goji-beeren-goji-beeren','n','Goji-Beeren','goji'),
-(78,'weissdornfrucht-weißdornfrucht','n','Weissdornfrucht','weissdorn'),
-(79,'lotusblatt-lotusblatt','k','Lotusblatt','lotusblatt'),
-(80,'fermentierte-pflaume-fermentierte-pflaume-wu-mei','n','Fermentierte Pflaume / Wu Mei','pflaume'),
-(81,'papaya-feige-schwarze-goji-papaya-feige-schwarze-goji','n','Papaya Feige &amp; Schwarze Goji','papaya feige goji'),
-(82,'zitrone-wassermelone-schmetterlingswicke-zitrone-wassermelone-schmetterlingswicke','n','Zitrone Wassermelone &amp; Schmetterlingswicke','zitrone wassermelone wicke'),
-(83,'papaya-zitrone-feige-papaya-zitrone-feige','n','Papaya Zitrone &amp; Feige','papaya zitrone feige'),
-(84,'weissdorn-feige-roselle-mandarinschale-lotusblatt-weißdorn-feige-roselle-mandarinschale-lotusblatt','n','Weissdorn Feige Roselle Mandarinschale &amp; Lotusblatt','weissdorn feige hibiskus mandarinschale lotusblatt'),
-(85,'drachenfrucht-orange-zitrone-melone-drachenfrucht-orange-zitrone-melone','n','Drachenfrucht Orange Zitrone &amp; Melone','drachenfrucht orange zitrone melone'),
-(88,'roselle-hibiskus-roselle-hibiskus','k','Roselle / Hibiskus','hibiskus'),
-(89,'jasmintee-jasmintee','n','Jasmintee','jasmin'),
-(90,'jasmine-dragon-pearl-jasmine-dragon-pearl','n','Jasmine Dragon Pearl','perle'),
-(91,'osmanthus-osmanthus','n','Osmanthus','osmanthus'),
-(92,'maulbeerblaetter-maulbeerblatter','k','Maulbeerblätter','maulbeerblatt'),
-(93,'loewenzahn-lowenzahn','k','Löwenzahn','loewenzahn'),
-(94,'mandarinschale-chen-pi-mandarinschale-chen-pi','n','Mandarinschale / Chen Pi','mandarinschale'),
-(95,'gerstentee-gerstentee','n','Gerstentee','gerste'),
-(96,'geissblatt-geißblatt','k','Geissblatt','geissblatt'),
-(97,'suessholz-sussholz','n','Süssholz','suessholz'),
-(98,'ingwer-ingwer','w','Ingwer','ingwer'),
-(99,'zimtzweig-zimtzweig','w','Zimtzweig','zimt'),
-(101,'ingwer-rote-datteln-ingwer-rote-datteln','w','Ingwer &amp; Rote Datteln','ingwer dattel'),
-(102,'ingwer-brauner-zucker-ingwer-brauner-zucker','w','Ingwer &amp; Brauner Zucker','ingwer zucker'),
-(103,'chrysantheme-rote-datteln-chrysantheme-rote-datteln','n','Chrysantheme &amp; Rote Datteln','chrysantheme dattel'),
-(104,'chrysantheme-rosenblueten-chrysantheme-rosenbluten','n','Chrysantheme &amp; Rosenblüten','chrysantheme rose'),
-(105,'ginseng-teebeutel-ginseng-teebeutel','w','Ginseng Teebeutel','ginseng teebeutel'),
-(106,'ginseng-granulat-ginseng-granulat','w','Ginseng Granulat','ginseng granulat'),
-(107,'jujube-longan-goji-brauner-zucker-jujube-longan-goji-brauner-zucker','n','Jujube Longan Goji &amp; Brauner Zucker','dattel longan goji zucker'),
-(108,'wu-mei-brauner-zucker-wu-mei-brauner-zucker','n','Wu Mei &amp; Brauner Zucker','pflaume zucker'),
-(109,'chrysanthemen-pu-erh-ball-chrysanthemen-pu-erh-ball','n','Chrysanthemen Pu-Erh Ball','chrysantheme kugel'),
-(110,'lily-pu-erh-ball-lily-pu-erh-ball','n','Lily Pu-Erh Ball','lilie kugel'),
-(111,'golden-mum-pu-erh-ball-golden-mum-pu-erh-ball','n','Golden Mum Pu-Erh Ball','goldchrysantheme kugel'),
-(112,'marigold-pu-erh-ball-marigold-pu-erh-ball','n','Marigold Pu-Erh Ball','tagetes kugel'),
-(113,'carnation-pu-erh-ball-carnation-pu-erh-ball','n','Carnation Pu-Erh Ball','nelke kugel'),
-(114,'sea-lavender-pu-erh-ball-sea-lavender-pu-erh-ball','n','Sea Lavender Pu-Erh Ball','strandflieder kugel'),
-(115,'gomphrena-pu-erh-ball-gomphrena-pu-erh-ball','n','Gomphrena Pu-Erh Ball','gomphrena kugel'),
-(116,'peony-pu-erh-ball-peony-pu-erh-ball','n','Peony Pu-Erh Ball','pfingstrose kugel'),
-(117,'artischocke-artischocke','n','Artischocke','artischocke'),
-(118,'salbei-salbei','n','Salbei','salbei'),
-(119,'brennnessel-brennnessel','n','Brennnessel','brennnessel'),
-(120,'victoria-schwarzer-tee-victoria-schwarzer-tee','w','Victoria Schwarzer Tee','tasse'),
-(121,'longan-spezial-mischung-longan-spezial-mischung','n','Longan Spezial Mischung','longan'),
-(122,'osmanthus-spezial-mischung-osmanthus-spezial-mischung','n','Osmanthus Spezial Mischung','osmanthus'),
-(123,'blueten-pu-erh-premium-mix-bluten-pu-erh-premium-mix','n','Blüten-Pu-Erh Premium Mix','pfingstrose chrysantheme kugel')]" t-as="p"><a class="tee" t-att-href="'/shop/%s-%s' % (p[1],p[0])" t-att-data-id="p[0]"><span t-att-class="'etikett '+N[p[2]][0]"><img t-if="p[4].endswith('.webp')" t-att-src="B+p[4]" alt="" loading="lazy"/><span t-else="" t-att-class="'bildchen z%s' % len(p[4].split())" aria-hidden="true"><span t-foreach="p[4].split()" t-as="y" t-att-class="'sy sy-'+y"></span></span><span t-att-class="'siegel '+N[p[2]][0]" aria-hidden="true"><span t-att-class="'sy sy-'+N[p[2]][1]"></span></span></span><span class="angaben"><strong t-out="p[3]"/><span t-out="N[p[2]][2]"/></span></a></t>
+<t t-call="website.jtc_tees" modus="'karussell'"/>
 </div></div></div></section>
 <div class="innen" style="padding: 72px 0"><section class="jtc charakter" aria-label="Traditioneller Teecharakter"><h2>Traditioneller Teecharakter</h2><ol><li class="heiss"><span class="sy sy-heiss" aria-hidden="true"></span><span>Heiss</span></li><li class="warm"><span class="sy sy-warm" aria-hidden="true"></span><span>Warm</span></li><li class="neutral"><span class="sy sy-neutral" aria-hidden="true"></span><span>Neutral</span></li><li class="kuehl"><span class="sy sy-kuehl" aria-hidden="true"></span><span>Kühl</span></li><li class="kalt"><span class="sy sy-kalt" aria-hidden="true"></span><span>Kalt</span></li></ol></section></div>
 <section class="kulturen"><img t-att-src="B+'dorf.webp'" alt="Aquarell: ein chinesisches Dorf am Fluss mit einer Steinbrücke"/><div class="text"><h2>Zwischen zwei Kulturen</h2><p>Ich bin Jessica Huang, TCM-Therapeutin mit eigener Praxis in Luzern. Eine Tasse Tee ist mehr als ein Getränk: Sie ist Wärme, Ruhe und ein Moment der Verbindung mit sich selbst.</p><a class="knopf" href="/uber-mich">Mehr über mich</a></div></section>

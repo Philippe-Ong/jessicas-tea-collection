@@ -1,0 +1,37 @@
+<t t-name="website.jtc_tees">
+<!-- Einzige Quelle für alles, was die Seiten über die Tees wissen: es kommt aus den Produktblättern in Odoo.
+     Aufruf in einer Seite: t-call mit modus karussell, lust oder lustlinks; ohne modus die Datenliste, die fuss.html für Shop und Teeseite liest. -->
+<t t-set="modus" t-value="modus or request.params.get('modus') or 'daten'"/>
+<t t-set="N" t-value="{21:('h','heiss','heiss','Heiss'), 1:('w','waermend','warm','Warm'), 3:('n','neutral','neutral','Neutral'), 2:('k','kuehlend','kuehl','Kühl'), 22:('c','kalt','kalt','Kalt')}"/>
+<t t-set="ANKER" t-value="{12:'morgen', 13:'fruchtig', 14:'bluete', 15:'wuerzig', 16:'mild', 17:'kraeftig', 18:'erfrischend', 19:'auszeit', 20:'jahreszeiten'}"/>
+<t t-set="LUST" t-value="request.env['product.attribute.value'].sudo().search([('attribute_id','=',11)], order='sequence, id')"/>
+<t t-if="modus == 'lustlinks'"><a t-foreach="LUST" t-as="l" t-att-href="'/finde-deinen-tee#'+ANKER.get(l.id, 'lust-%s' % l.id)"><span t-out="l.name"/><svg class="weiter" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a></t>
+<t t-else="">
+<t t-set="REGELN" t-value="[('weisser tee','knospe'), ('schwarzer tee','teeblatt'), ('gruner tee','teeblatt'), ('pu-erh tee','kuchen'), ('oolong','oolong'), ('matcha','matcha'), ('longan','longan'), ('dattel','dattel'), ('jujube','dattel'), ('goji','goji'), ('weissdorn','weissdorn'), ('lotus','lotusblatt'), ('pflaume','pflaume'), ('wu mei','pflaume'), ('papaya','papaya'), ('feige','feige'), ('zitrone','zitrone'), ('wassermelone','wassermelone'), (' melone','melone'), ('wicke','wicke'), ('hibiskus','hibiskus'), ('roselle','hibiskus'), ('mandarin','mandarinschale'), ('chen pi','mandarinschale'), ('drachenfrucht','drachenfrucht'), ('orange','orange'), ('chrysanthem','chrysantheme'), ('golden mum','goldchrysantheme'), ('rosen','rose'), ('jasmin','jasmin'), ('perle','perle'), ('pearl','perle'), ('osmanthus','osmanthus'), ('maulbeer','maulbeerblatt'), ('lowenzahn','loewenzahn'), ('gerste','gerste'), ('geissblatt','geissblatt'), ('sussholz','suessholz'), ('ingwer','ingwer'), ('zimt','zimt'), ('zucker','zucker'), ('ginseng','ginseng'), ('teebeutel','teebeutel'), ('granulat','granulat'), ('lily','lilie'), ('lilie','lilie'), ('marigold','tagetes'), ('tagetes','tagetes'), ('carnation','nelke'), ('sea lavender','strandflieder'), ('strandflieder','strandflieder'), ('gomphrena','gomphrena'), ('peony','pfingstrose'), ('pfingstrose','pfingstrose'), ('artischocke','artischocke'), ('salbei','salbei'), ('brennnessel','brennnessel'), ('tee-filter','filter'), (' ball','kugel')]"/>
+<t t-set="FOTO" t-value="{69:'gruen', 86:'ju_hua_im_glas', 87:'rosentee', 100:'goji'}"/>
+<t t-set="B" t-value="'https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/'"/>
+<t t-set="TEES" t-value="[]"/>
+<t t-foreach="request.env['product.template'].search([('is_published','=',True), ('sale_ok','=',True)], order='is_favorite desc, website_sequence, id')" t-as="p">
+<t t-set="q" t-value="p.sudo().with_context(bin_size=True)"/>
+<t t-set="werte" t-value="q.attribute_line_ids.value_ids.ids"/>
+<t t-set="natur" t-value="[i for i in (21, 1, 3, 2, 22) if i in werte]"/>
+<t t-set="marken" t-value="[m.name[7:].strip().lower().replace('ä','ae').replace('ö','oe').replace('ü','ue').replace('ß','ss') for m in q.product_tag_ids.sorted('sequence') if m.name.startswith('Symbol:')]"/>
+<t t-set="nn" t-value="' '+p.name.lower().replace('ß','ss').replace('ä','a').replace('ö','o').replace('ü','u')"/>
+<t t-set="funde" t-value="[s for i, s in sorted([(nn.index(r[0]), r[1]) for r in REGELN if r[0] in nn])]"/>
+<t t-set="zutaten" t-value="[s for i, s in enumerate(funde) if s not in funde[:i]]"/>
+<t t-set="leer" t-value="TEES.append({'id': p.id, 'name': p.name.replace('ß','ss'), 'url': p.website_url, 'n': natur[0] if natur else 0, 'sy': (marken or zutaten or ['teeblatt'])[:5], 'werte': werte, 'foto': bool(q.image_128), 'f': FOTO.get(p.id, ''), 'zub': 22 in q.public_categ_ids.ids, 'aus': bool(q.is_storable and not q.allow_out_of_stock_order and sum(q.product_variant_ids.mapped('free_qty')) &lt;= 0)})"/>
+</t>
+<t t-if="modus == 'karussell'"><a t-foreach="[x for x in TEES if not x['zub']]" t-as="x" class="tee" t-att-href="x['url']" t-att-data-id="x['id']"><span t-att-class="('etikett '+(N[x['n']][1] if x['n'] else '')).strip()"><img t-if="x['foto']" class="voll" t-att-src="'/web/image/product.template/%s/image_512' % x['id']" alt="" loading="lazy"/><img t-elif="x['f']" t-att-src="B+x['f']+'.webp'" alt="" loading="lazy"/><span t-else="" t-att-class="'bildchen z%s' % len(x['sy'])" aria-hidden="true"><span t-foreach="x['sy']" t-as="y" t-att-class="'sy sy-'+y"/></span><t t-if="x['n']"><span t-att-class="'siegel '+N[x['n']][1]" aria-hidden="true"><span t-att-class="'sy sy-'+N[x['n']][2]"/></span></t></span><span class="angaben"><strong t-out="x['name']"/><span t-if="x['aus']">Ausverkauft</span><span t-elif="x['n']" t-out="N[x['n']][3]"/></span></a></t>
+<t t-elif="modus == 'lust'">
+<t t-set="ZEIT" t-value="request.env['product.attribute.value'].sudo().search([('attribute_id','=',12)], order='sequence, id')"/>
+<details t-foreach="LUST" t-as="l" name="lust" t-att-id="ANKER.get(l.id, 'lust-%s' % l.id)"><summary><span t-out="l.name"/><svg class="weiter" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></summary><div class="inhalt">
+<t t-if="l.id == 20"><t t-set="gruppen" t-value="[(z, [x for x in TEES if z.id in x['werte']]) for z in ZEIT]"/>
+<ul class="jahr"><li t-foreach="gruppen" t-as="g"><span t-att-class="'sy sy-'+g[0].name.lower().replace('ä','ae').replace('ü','ue')" aria-hidden="true"/><t t-out="g[0].name"/></li></ul>
+<t t-foreach="gruppen" t-as="g"><t t-if="g[1]"><h3 class="jtc-zeit" t-out="g[0].name"/><ul class="teeliste"><li t-foreach="g[1]" t-as="x"><a t-att-class="N[x['n']][0] if x['n'] else None" t-att-href="x['url']"><t t-if="x['n']"><span t-att-class="'siegel '+N[x['n']][1]" aria-hidden="true"><span t-att-class="'sy sy-'+N[x['n']][2]"/></span></t><t t-out="x['name']"/></a></li></ul></t></t>
+<p t-if="not any([g[1] for g in gruppen])" class="folgt">Zuordnung der Tees folgt</p></t>
+<t t-else=""><t t-set="treffer" t-value="[x for x in TEES if l.id in x['werte']]"/>
+<t t-if="treffer"><ul class="teeliste"><li t-foreach="treffer" t-as="x"><a t-att-class="N[x['n']][0] if x['n'] else None" t-att-href="x['url']"><t t-if="x['n']"><span t-att-class="'siegel '+N[x['n']][1]" aria-hidden="true"><span t-att-class="'sy sy-'+N[x['n']][2]"/></span></t><t t-out="x['name']"/></a></li></ul><a class="knopf" t-att-href="'/shop?attribute_values=11-%s' % l.id">Im Shop ansehen</a></t>
+<p t-else="" class="folgt">Zuordnung der Tees folgt</p></t>
+</div></details></t>
+<div t-else="" id="jtc-daten"><i t-foreach="TEES" t-as="x" t-att-data-id="x['id']" t-att-data-n="N[x['n']][0] if x['n'] else None" t-att-data-sy="' '.join(x['sy'])" t-att-data-f="x['f'] or None" t-att-data-foto="'1' if x['foto'] else None" t-att-data-zub="'1' if x['zub'] else None" t-att-data-aus="'1' if x['aus'] else None"/></div>
+</t></t>

@@ -5,15 +5,20 @@
 | `kopf.html` | Website, Feld `custom_code_head` (Schriften, Verweise auf `symbole.css` und `stil.css`) |
 | `fuss.html` | Website, Feld `custom_code_footer` (Etiketten, Siegel, Karussell, «Preis folgt», Teecharakter auf der Teeseite, Fusszeile) |
 | `stil.css`, `symbole.css` | bleiben im Repository, werden über jsDelivr mit festem Commit geladen |
-| `startseite.qweb.xml`, `finde-deinen-tee.qweb.xml` | so stehen die beiden Seiten in Odoo (Listen statt Wiederholungen); die `.html` gleichen Namens zeigen das Ergebnis |
+| `tees.qweb.xml` | Seite 41 `/tee-daten` (nicht im Menü, nicht indexiert), Schlüssel `website.jtc_tees`: liest die Produktblätter und liefert Karussell, Teelisten und die Daten für Shop und Teeseite |
+| `startseite.qweb.xml`, `finde-deinen-tee.qweb.xml` | so stehen die beiden Seiten in Odoo (Tees über `t-call="website.jtc_tees"`); die `.html` gleichen Namens zeigen den Stand vom 27.12.2026 |
 | übrige `*.html` | je eine Seite, Inhalt von `<div id="wrap">`; Adresse = Dateiname, `startseite.html` = `/` |
 | `einrichtung.json` | Zuordnung der Tees zu Kategorien und zu «Worauf haben Sie heute Lust?», dazu die alten Kategorien |
 
 - **jsDelivr verweigert grosse Pakete (403), das ganze Repository ist zu gross.** `stil.css` und `symbole.css` kommen darum aus dem kleinen Commit `72fcdca`, der nur diese Dateien und `odoo/fotos/web` enthält. Nach einer Änderung einen neuen kleinen Commit dieser Art anlegen (`git commit-tree`), mit `git merge -s ours` anhängen, die Adresse in `kopf.html` und in Odoo anpassen und die Adresse wirklich abrufen.
 - Seiten in Odoo: 26 Startseite, 27 Finden Sie Ihren Tee, 28 Über mich, 29 bis 34 Rechtliches, 36 Teewissen, 37 Geschenke, 38 Treueprogramm, 39 Abholung. `/infokasten` leitet auf `/teewissen` um.
-- Kategorien: 12, 23 (Matcha), 24 (Uralte Teebäume, leer), 19, 15, 14, 25 (Make your own Tea, leer), 22. Leere Kategorien zeigt Odoo nicht (404), ihre Schubladen führen darum auf `/shop`, bis Tees drin sind.
+- Kategorien: 12, 23 (Matcha), 24 (Uralte Teebäume, leer), 19, 15, 14, 25 (Make your own Tea, leer), 22. Leere Kategorien zeigt Odoo nicht (404), ihre Schubladen führen darum auf `/shop` und wechseln von selbst, sobald ein Tee darin veröffentlicht ist.
 - Attribut 9 Teecharakter, 11 «Worauf haben Sie heute Lust?», 10 Empfindung ausgeblendet, Zeilen archiviert.
-- Etiketten, Siegel und Teecharakter hängen an den Produkt-IDs 69 bis 126 (Liste `T` in `fuss.html`). Neue Produkte erhalten kein Etikett. Ein eigenes Foto in Odoo ersetzt das Etikett.
+- **Alles über einen Tee kommt aus seinem Produktblatt**, es gibt keine Listen mit Produktnummern mehr. Teecharakter = Attribut 9, Lust = Attribut 11, Jahreszeit = Attribut 12 (je Wert eine eigene Zeile, sonst muss die Kundschaft wählen). Stern = zuerst im Karussell. Kategorie 22 = Zubehör, kommt nicht ins Karussell.
+- Das Symbol wird aus dem Namen erkannt (`REGELN` in `tees.qweb.xml`), Stichwörter «Symbol: …» gehen vor. Ohne Treffer ein Teeblatt. Ein eigenes Foto ersetzt das Symbol.
+- «Ausverkauft» erscheint, wenn der Bestand verfolgt wird, der Weiterverkauf aus ist und nichts mehr verfügbar ist.
+- `t-call` nur mit Attribut aufrufen (`modus="'karussell'"`); `t-set` im Inneren kommt nicht an. Wer den Namen der Seite 41 ändert, ändert auch ihren Schlüssel: danach `key` wieder auf `website.jtc_tees` setzen, sonst antworten Startseite und Finde mit Fehler 500.
+- Die Daten bleiben im Browser fünf Minuten gespeichert.
 - Sobald ein Preis über 0 gesetzt ist, erscheinen Preis und Warenkorb-Knopf von selbst.
 - Karussell: `DAUER` in `fuss.html` und `30s` in `stil.css` gemeinsam ändern.
 - Menünamen lassen sich über MCP nicht auf Deutsch ändern (nur die französische Fassung); darum wurden zwei Menüpunkte neu angelegt.
