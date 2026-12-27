@@ -24,3 +24,11 @@
 - Karussell: `DAUER` in `fuss.html` und `30s` in `stil.css` gemeinsam ändern.
 - Menünamen lassen sich über MCP nicht auf Deutsch ändern (nur die französische Fassung); darum wurden zwei Menüpunkte neu angelegt.
 - Zurück zur Fassung vom 22.12.2026: Commit `25a0f8b` für Startseite, Finde, Kopf und Fuss; übrige alte Seiten in der Sicherung vom 27.12.2026 (Projektordner `odoo-2026-12-27/sauvegarde`); alte Kategorien in `einrichtung.json`.
+
+## Mehrsprachig (Französisch, Englisch, Italienisch)
+
+- Deutsch (de_CH) bleibt die Hauptsprache. Übersetzungen: `odoo/uebersetzungen/seiten.py` (Seiten) und `shop.py` (Tees, Menüs, Kategorien, Filter), je Eintrag deutsch → (fr, en, it).
+- `erzeugen.py` baut daraus die Aufrufe für das Odoo-Werkzeug «Traduire les textes du site» (`odoo-werkzeug.py`, `odoo-werkzeug.schema.json`). Das normale Werkzeug zum Aktualisieren schreibt nur Französisch und überschreibt bei Seiten auch den deutschen Text: für Übersetzungen nie verwenden.
+- Texte aus dem Skript (Fusszeile, Produktseite, Karussell) stehen im Wörterbuch `W` von `fuss.html`.
+- `tees.qweb.xml` liest Attribute und Zeichnungen immer aus den deutschen Namen, damit sie in jeder Sprache stimmen.
+- Wird ein deutscher Text geändert, muss seine Übersetzung nachgeführt werden, sonst erscheint er in den anderen Sprachen deutsch.

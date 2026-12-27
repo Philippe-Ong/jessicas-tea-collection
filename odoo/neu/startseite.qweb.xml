@@ -2,16 +2,16 @@
 <div class="jtc">
 <section class="auftakt"><div class="innen"><div><h1>Die Kunst des Teegenusses</h1><p class="motto">Genuss · Qualität · Tradition · Teekultur</p></div><div class="text"><p>Hochwertige Tees in kleinen Portionen, sorgfältig ausgewählt von Jessica Huang, TCM-Therapeutin in Luzern.</p><div class="reihe"><a class="knopf" href="/shop">Alle Tees ansehen</a><a class="knopf hell" href="/finde-deinen-tee">Finden Sie Ihren Tee</a></div></div></div><img class="bild" t-att-src="B+'berge.webp'" width="2400" height="796" alt="Tuschmalerei: grüne Berge im Nebel, eine orange Sonne und ein Boot auf dem See"/></section>
 <section class="schrank"><div class="innen"><div class="oben"><h2>Unser Teeschrank</h2><p>Wie in einer chinesischen Apotheke hat jede Sorte ihre eigene Schublade. Ziehen Sie eine auf.</p></div><div class="faecher">
-<t t-foreach="[(12,'','名茶','Klassische Tees'),
-(23,'','抹茶','Matcha'),
-(24,'klein','古树茶|与茶故事','Uralte Teebäume &amp; Teegeschichten'),
-(19,'mittel','茶饼|与龙珠','Mini-Teekuchen &amp; Dragon Balls'),
-(15,'mittel','花果|草本茶','Blüten-, Früchte- &amp; Kräutertees'),
-(14,'mittel','冻干茶','Gefriergetrocknete Früchtetees'),
-('/finde-deinen-tee','mittel','茶性|与五季','Tee nach energetischem Charakter &amp; fünf Jahreszeiten'),
-(25,'mittel','自配茶','Make your own Tea'),
-('/contactus','klein','商家专区','Gastronomie &amp; Geschäftskunden'),
-('/geschenke','','茶礼','Tee-Geschenke &amp; kleine Aufmerksamkeiten')]" t-as="f"><a class="fach" t-att-href="f[0] if isinstance(f[0], str) else '/shop/category/%s' % f[0] if request.env['product.template'].search_count([('public_categ_ids','child_of',f[0]),('is_published','=',True)]) else '/shop'"><span t-att-class="('pinsel '+f[1]).strip()" lang="zh" aria-hidden="true"><t t-foreach="f[2].split('|')" t-as="z"><br t-if="not z_first"/><t t-out="z"/></t></span><span class="name" t-out="f[3]"/><span class="griff" aria-hidden="true"></span></a></t>
+<t t-foreach="[(12,'','名茶'),
+(23,'','抹茶'),
+(24,'klein','古树茶|与茶故事'),
+(19,'mittel','茶饼|与龙珠'),
+(15,'mittel','花果|草本茶'),
+(14,'mittel','冻干茶'),
+('/finde-deinen-tee','mittel','茶性|与五季'),
+(25,'mittel','自配茶'),
+('/contactus','klein','商家专区'),
+('/geschenke','','茶礼')]" t-as="f"><a class="fach" t-att-href="f[0] if isinstance(f[0], str) else '/shop/category/%s' % f[0] if request.env['product.template'].search_count([('public_categ_ids','child_of',f[0]),('is_published','=',True)]) else '/shop'"><span t-att-class="('pinsel '+f[1]).strip()" lang="zh" aria-hidden="true"><t t-foreach="f[2].split('|')" t-as="z"><br t-if="not z_first"/><t t-out="z"/></t></span><span class="name"><t t-if="f_index == 0">Klassische Tees</t><t t-if="f_index == 1">Matcha</t><t t-if="f_index == 2">Uralte Teebäume &amp; Teegeschichten</t><t t-if="f_index == 3">Mini-Teekuchen &amp; Dragon Balls</t><t t-if="f_index == 4">Blüten-, Früchte- &amp; Kräutertees</t><t t-if="f_index == 5">Gefriergetrocknete Früchtetees</t><t t-if="f_index == 6">Tee nach energetischem Charakter &amp; fünf Jahreszeiten</t><t t-if="f_index == 7">Make your own Tea</t><t t-if="f_index == 8">Gastronomie &amp; Geschäftskunden</t><t t-if="f_index == 9">Tee-Geschenke &amp; kleine Aufmerksamkeiten</t></span><span class="griff" aria-hidden="true"></span></a></t>
 </div></div></section>
 <section class="frage"><div class="innen zwei"><img class="hand" t-att-src="B+'giessen.webp'" alt="Eine Hand giesst Chrysanthemen-Tee mit Goji aus einer Glaskanne in kleine Tassen"/><div><h2>Worauf haben Sie heute Lust?</h2><p style="margin-top: 16px">Entdecken Sie Ihren persönlichen Teegenuss.</p><div class="gefuehle">
 <t t-call="website.jtc_tees" modus="'lustlinks'"/>

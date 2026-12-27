@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "action_type": {"type": "string", "enum": ["lire", "ecrire", "installer"], "description": "lire, ecrire ou installer la langue"},
+    "lang": {"type": "string", "enum": ["fr_FR", "en_GB", "it_IT"], "description": "Langue de la traduction"},
+    "model_name": {"type": "string", "description": "Modèle, vide pour installer"},
+    "field_name": {"type": "string", "description": "Champ, vide pour installer"},
+    "ids": {"type": "array", "items": {"type": "integer"}, "description": "Numéros des fiches"},
+    "source_lang": {"type": "string", "description": "Langue des textes src, par exemple de_CH, ou vide"},
+    "terms": {
+      "type": "array",
+      "description": "Textes d'origine et leur traduction",
+      "items": {
+        "type": "object",
+        "properties": {"src": {"type": "string"}, "dst": {"type": "string"}},
+        "required": ["src", "dst"]
+      }
+    }
+  },
+  "required": ["action_type", "lang", "model_name", "field_name", "ids", "source_lang", "terms"]
+}
