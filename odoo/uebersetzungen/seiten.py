@@ -285,3 +285,14 @@ S = {
 "Vielen Dank für Ihr Verständnis": ("Merci de votre compréhension et de votre confiance en Jessica's Tea Collection.", "Thank you for your understanding and your trust in Jessica's Tea Collection.", "Grazie per la comprensione e per la fiducia in Jessica's Tea Collection."),
 },
 }
+# Titel und Beschrieb für Suchmaschinen: (deutsch, fr, en, it)
+META_TITEL = {
+"startseite": ("Jessica's Tea Collection | TCM zum Trinken", "Jessica's Tea Collection | La MTC à boire", "Jessica's Tea Collection | TCM to drink", "Jessica's Tea Collection | La MTC da bere"),
+"finde-deinen-tee": ("Finden Sie Ihren Tee | Jessica's Tea Collection", "Trouvez votre thé | Jessica's Tea Collection", "Find your tea | Jessica's Tea Collection", "Trovi il suo tè | Jessica's Tea Collection"),
+"uber-mich": ("Über mich | Jessica's Tea Collection", "À propos de moi | Jessica's Tea Collection", "About me | Jessica's Tea Collection", "Chi sono | Jessica's Tea Collection"),
+"teewissen": ("Teewissen | Jessica's Tea Collection", "L'univers du thé | Jessica's Tea Collection", "Tea knowledge | Jessica's Tea Collection", "Il mondo del tè | Jessica's Tea Collection"),
+}
+META_TEXT = {
+"startseite": ("Tees in kleiner Menge und hoher Qualität, ausgewählt von Jessica Huang, TCM-Therapeutin in Luzern.", "Des thés de haute qualité en petites quantités, choisis par Jessica Huang, thérapeute en MTC à Lucerne.", "High-quality teas in small quantities, selected by Jessica Huang, TCM therapist in Lucerne.", "Tè di alta qualità in piccole quantità, scelti da Jessica Huang, terapista MTC a Lucerna."),
+"finde-deinen-tee": ("Worauf haben Sie heute Lust? Entdecken Sie Ihren persönlichen Teegenuss.", "De quoi avez-vous envie aujourd'hui ? Découvrez le thé qui vous correspond.", "What are you in the mood for today? Discover the tea that suits you.", "Di cosa ha voglia oggi? Scopra il tè più adatto a lei."),
+}
