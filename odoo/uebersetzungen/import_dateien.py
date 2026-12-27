@@ -32,7 +32,8 @@ def zeilen(q):
     for s, (seite, ansicht) in IDS.items():
         for t in dict.fromkeys(q["seiten"][s]):
             v = finde("finde-deinen-tee" if s == "tee-daten" else s, t)
-            if v: yield "model_terms", "ir.ui.view", "arch_db", ansicht, t, v
+            if v:  # über MCP geschriebene Seiten verlieren geschützte Leerzeichen, darum beide Formen
+                for q_ in dict.fromkeys((t, t.replace("\u00a0", " "))): yield "model_terms", "ir.ui.view", "arch_db", ansicht, q_, v
         for feld, texte in (("website_meta_title", seiten.META_TITEL), ("website_meta_description", seiten.META_TEXT)):
             if s in texte:
                 de, *v = texte[s]
