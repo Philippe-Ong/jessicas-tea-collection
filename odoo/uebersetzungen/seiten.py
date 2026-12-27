@@ -180,6 +180,8 @@ S = {
 "TCM ist für mich": ("Pour moi, la MTC n'est pas une médecine étrangère et exotique, mais une sagesse humaine et intemporelle. Et le thé en est l'expression la plus douce et la plus accessible : la MTC à boire.", "For me, TCM is not a foreign, exotic medicine but a timeless, human wisdom. And tea is its gentlest, most accessible expression – TCM to drink.", "Per me la MTC non è una medicina straniera ed esotica, ma una saggezza umana e senza tempo. E il tè ne è l'espressione più dolce e accessibile: la MTC da bere."),
 },
 "geschenke": {
+"Botschaftskarten": ("Cartes à message", "Message cards", "Biglietti con messaggio"),
+"Neun Motive zur Auswahl.": ("Neuf motifs au choix.", "Nine designs to choose from.", "Nove motivi a scelta."),
 "Tee-Geschenke &amp; kleine": ("Coffrets de thé &amp; petites attentions", "Tea gifts &amp; little treats", "Regali di tè &amp; piccoli pensieri"),
 "Blüten und Früchte": ("Fleurs et fruits", "Flowers and fruit", "Fiori e frutta"),
 "Für jemanden, der": ("Pour une personne qui aime les arômes floraux, les fleurs de rose rouge ou les fleurs de jasmin sont idéales. Pour les amateurs de fruits, l'infusion fraise-fruit de la passion se marie bien avec le thé mangue-citron parfumé.", "For someone who loves floral aromas, the red rose blossoms or the jasmine blossoms are a good choice. If they prefer fruity flavours, you can combine the strawberry and passion fruit tea with the mango and fragrant lemon tea.", "Per chi ama gli aromi floreali sono indicati i fiori di rosa rossa o i fiori di gelsomino. Per chi preferisce il fruttato, può abbinare il tè alla fragola e frutto della passione al tè al mango e limone profumato."),
