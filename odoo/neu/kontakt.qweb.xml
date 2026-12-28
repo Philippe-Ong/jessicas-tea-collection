@@ -1,0 +1,58 @@
+<t t-name="website.jtc_kontakt" name="Kontakt"><t t-call="website.layout">
+<t t-set="i" t-value="{'fr_FR': 1, 'en_GB': 2, 'it_IT': 3}.get(request.env.lang, 0)"/>
+<t t-set="additional_title" t-value="['Kontakt', 'Contact', 'Contact', 'Contatto'][i]"/>
+<t t-set="contactus_form_values" t-value="{'email_to': res_company.email, 'name': request.params.get('name', ''), 'phone': request.params.get('phone', ''), 'email_from': request.params.get('email_from', ''), 'company': request.params.get('company', ''), 'subject': request.params.get('subject', '')}"/>
+<span class="hidden" data-for="contactus_form" t-att-data-values="contactus_form_values"/>
+<div id="wrap" class="oe_structure"><style id="jtc-kontakt-stil">
+.jtc .kontakt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:48px 72px;align-items:start;padding-bottom:clamp(56px,7vw,96px)}
+.jtc .kontakt .container{max-width:none;padding:0}
+.jtc .kontakt h2{font-size:clamp(28px,3vw,38px)}
+.jtc .kontakt form{margin-top:22px}
+.jtc .kontakt label{display:block;width:auto!important;margin-bottom:6px;font-weight:700}
+.jtc .kontakt .form-control{min-height:52px;padding:10px 14px;border:1px solid #71857a;border-radius:4px;background:#fff;color:#13261d;font:inherit}
+.jtc .kontakt .form-control:focus{border-color:#03251a;box-shadow:0 0 0 2px #03251a}
+.jtc .kontakt .s_website_form_mark{color:#b13c17}
+.jtc .kontakt .o_has_error .form-control{border-color:#b13c17}
+.jtc .kontakt a.knopf.s_website_form_send{border:0;font:inherit;font-weight:700}
+.jtc .kontakt .klein{color:#4a5b51;font-size:17px}
+.jtc .kontakt .senden{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.jtc .kontakt .senden .klein{flex:1 1 260px}
+.jtc .angaben-box{display:grid;gap:30px;padding:clamp(26px,3vw,40px);border-radius:6px;background:#03251a;color:#dfe8e2}
+.jtc .angaben-box h2{color:#fff;margin-bottom:12px;font-size:25px}
+.jtc .angaben-box a{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#d9b869}
+.jtc .angaben-box a:hover{text-decoration-thickness:2px}
+.jtc .angaben-box dl{display:grid;gap:14px;margin:0}
+.jtc .angaben-box dt{font-weight:400;color:#b9c9bf;font-size:17px}
+.jtc .angaben-box dd{margin:0;font-size:21px;overflow-wrap:anywhere}
+.jtc .angaben-box p+p{margin-top:10px}
+.jtc .kontakt-bild{display:block;width:100%;height:clamp(200px,33vw,640px);object-fit:cover;object-position:62% 100%}
+@media (max-width:1000px){.jtc .kontakt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="jtc"><div class="innen">
+<div class="titel"><h1><t t-out="['Kontakt', 'Contact', 'Contact', 'Contatto'][i]"/></h1>
+<p><t t-out="['Haben Sie eine Frage zu einem Tee, zu Ihrer Bestellung oder zur Abholung? Schreiben Sie mir, ich helfe Ihnen gerne weiter.', 'Vous avez une question sur un thé, votre commande ou le retrait sur place ? Écrivez-moi, je vous aiderai volontiers.', 'Do you have a question about a tea, your order or collection? Write to me and I will be happy to help.', 'Ha una domanda su un tè, sul suo ordine o sul ritiro? Mi scriva, la aiuterò volentieri.'][i]"/></p></div>
+<div class="kontakt"><div>
+<h2><t t-out="['Nachricht schreiben', 'Écrire un message', 'Write a message', 'Scrivere un messaggio'][i]"/></h2>
+<section class="s_website_form" data-vcss="001" data-snippet="s_website_form"><div class="container">
+<form id="contactus_form" action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-model_name="mail.mail" data-success-mode="redirect" data-success-page="/contactus-thank-you" data-pre-fill="true"><div class="s_website_form_rows row s_col_no_bgcolor">
+<div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" data-name="Field"><label class="s_website_form_label" for="contact1"><span class="s_website_form_label_content"><t t-out="['Name', 'Nom', 'Name', 'Nome'][i]"/></span><span class="s_website_form_mark"> *</span></label><input id="contact1" type="text" class="form-control s_website_form_input" name="name" required="" autocomplete="name" data-fill-with="name"/></div>
+<div class="mb-3 col-lg-6 s_website_form_field s_website_form_required s_website_form_model_required" data-type="email" data-name="Field"><label class="s_website_form_label" for="contact3"><span class="s_website_form_label_content"><t t-out="['E-Mail', 'E-mail', 'Email', 'E-mail'][i]"/></span><span class="s_website_form_mark"> *</span></label><input id="contact3" type="email" class="form-control s_website_form_input" name="email_from" required="" autocomplete="email" data-fill-with="email"/></div>
+<div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom" data-type="char" data-name="Field"><label class="s_website_form_label" for="contact2"><span class="s_website_form_label_content"><t t-out="['Telefon', 'Téléphone', 'Phone', 'Telefono'][i]"/></span></label><input id="contact2" type="tel" class="form-control s_website_form_input" name="phone" autocomplete="tel" data-fill-with="phone"/></div>
+<div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom" data-type="char" data-name="Field"><label class="s_website_form_label" for="contact4"><span class="s_website_form_label_content"><t t-out="['Firma', 'Entreprise', 'Company', 'Azienda'][i]"/></span></label><input id="contact4" type="text" class="form-control s_website_form_input" name="company" autocomplete="organization" data-fill-with="parent_name"/></div>
+<div class="mb-3 col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="char" data-name="Field"><label class="s_website_form_label" for="contact5"><span class="s_website_form_label_content"><t t-out="['Betreff', 'Objet', 'Subject', 'Oggetto'][i]"/></span><span class="s_website_form_mark"> *</span></label><input id="contact5" type="text" class="form-control s_website_form_input" name="subject" required=""/></div>
+<div class="mb-3 col-12 s_website_form_field s_website_form_custom s_website_form_required" data-type="text" data-name="Field"><label class="s_website_form_label" for="contact6"><span class="s_website_form_label_content"><t t-out="['Nachricht', 'Message', 'Message', 'Messaggio'][i]"/></span><span class="s_website_form_mark"> *</span></label><textarea id="contact6" class="form-control s_website_form_input" name="description" required="" rows="6"></textarea></div>
+<div class="mb-3 col-12 s_website_form_field s_website_form_dnone"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="contact7"><span class="s_website_form_label_content">E-Mail an</span></label><div class="col-sm"><input id="contact7" type="hidden" class="form-control s_website_form_input" name="email_to"/></div></div></div>
+<div class="mb-0 py-2 col-12 s_website_form_submit s_website_form_no_submit_label" data-name="Submit Button"><div class="senden"><a href="#" role="button" class="knopf s_website_form_send"><t t-out="['Nachricht senden', 'Envoyer le message', 'Send message', 'Inviare il messaggio'][i]"/></a><span class="klein"><t t-out="['Wie ich mit Ihren Daten umgehe, steht in der', 'Le traitement de vos données est décrit dans la', 'How I handle your data is described in the', 'Il trattamento dei suoi dati è descritto nella'][i]"/> <a class="verweis" href="/datenschutz"><t t-out="['Datenschutzerklärung', 'déclaration de protection des données', 'privacy policy', 'informativa sulla protezione dei dati'][i]"/></a>.</span></div><span id="s_website_form_result"></span></div>
+</div></form></div></section>
+</div>
+<div class="angaben-box">
+<div><h2><t t-out="['Direkt erreichen', 'Contact direct', 'Get in touch directly', 'Contatto diretto'][i]"/></h2><dl>
+<div><dt><t t-out="['E-Mail', 'E-mail', 'Email', 'E-mail'][i]"/></dt><dd><a href="mailto:info@jessicasteacollection.ch">info@jessicasteacollection.ch</a></dd></div>
+<div><dt><t t-out="['Telefon', 'Téléphone', 'Phone', 'Telefono'][i]"/></dt><dd><a href="tel:+41787164303">078 716 43 03</a></dd></div>
+<div><dt>WhatsApp</dt><dd><a href="https://wa.me/41787164303" target="_blank" rel="noopener"><t t-out="['Nachricht schreiben', 'Écrire un message', 'Write a message', 'Scrivere un messaggio'][i]"/></a></dd></div></dl></div>
+<div><h2><t t-out="['Adresse', 'Adresse', 'Address', 'Indirizzo'][i]"/></h2><p>Jessica's Tea Collection<br/>TCM Jessica Huang<br/><t t-out="['Löwencenter, 5. Stock', 'Löwencenter, 5e étage', 'Löwencenter, 5th floor', 'Löwencenter, 5° piano'][i]"/><br/>Zürichstrasse 7<br/><t t-out="['6004 Luzern', '6004 Lucerne', '6004 Lucerne', '6004 Lucerna'][i]"/></p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Z%C3%BCrichstrasse+7%2C+6004+Luzern" target="_blank" rel="noopener"><t t-out="['Auf der Karte ansehen', 'Voir sur la carte', 'View on the map', 'Vedi sulla mappa'][i]"/></a></p></div>
+<div><h2><t t-out="['Abholung', 'Retrait sur place', 'Collection', 'Ritiro'][i]"/></h2><p><t t-out="['Kostenlos in Luzern oder Kriens Mattenhof, nach Terminvereinbarung.', 'Gratuit à Lucerne ou à Kriens Mattenhof, sur rendez-vous.', 'Free of charge in Lucerne or Kriens Mattenhof, by appointment.', 'Gratuito a Lucerna o a Kriens Mattenhof, su appuntamento.'][i]"/></p><p><a href="/abholung"><t t-out="['Mehr zur Abholung', 'En savoir plus sur le retrait', 'More about collection', 'Maggiori informazioni sul ritiro'][i]"/></a></p></div>
+<div><h2><t t-out="['Gastronomie &amp; Geschäftskunden', 'Restauration &amp; entreprises', 'Restaurants &amp; business customers', 'Gastronomia &amp; clienti aziendali'][i]"/></h2><p><t t-out="['Sie möchten unsere Tees in Ihrem Betrieb anbieten? Schreiben Sie mir und geben Sie Ihre Firma an.', 'Vous souhaitez proposer nos thés dans votre établissement ? Écrivez-moi en indiquant votre entreprise.', 'Would you like to offer our teas in your business? Write to me and include your company name.', 'Desidera offrire i nostri tè nella sua attività? Mi scriva indicando la sua azienda.'][i]"/></p></div>
+</div></div></div>
+<img class="kontakt-bild" src="https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/berge.webp" width="2400" height="796" alt="" loading="lazy"/></div></div></t></t>

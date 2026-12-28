@@ -11,9 +11,12 @@
 | `einrichtung.json` | Zuordnung der Tees zu Kategorien und zu «Worauf haben Sie heute Lust?», dazu die alten Kategorien |
 
 - **jsDelivr verweigert grosse Pakete (403), das ganze Repository ist zu gross.** `stil.css` und `symbole.css` kommen darum aus dem kleinen Commit `72fcdca`, der nur diese Dateien und `odoo/fotos/web` enthält. Nach einer Änderung einen neuen kleinen Commit dieser Art anlegen (`git commit-tree`), mit `git merge -s ours` anhängen, die Adresse in `kopf.html` und in Odoo anpassen und die Adresse wirklich abrufen.
-- Seiten in Odoo: 26 Startseite, 27 Finden Sie Ihren Tee, 28 Über mich, 29 bis 34 Rechtliches, 36 Teewissen, 37 Geschenke, 38 Treueprogramm, 39 Abholung. `/infokasten` leitet auf `/teewissen` um.
+- Seiten in Odoo: 26 Startseite, 27 Finden Sie Ihren Tee, 28 Über mich, 29 bis 34 Rechtliches, 36 Teewissen, 37 Geschenke, 38 Treueprogramm, 39 Abholung, 43 Kontakt. `/infokasten` leitet auf `/teewissen` um.
 - Botschaftskarte: Produkt 265, Attribut «Motiv» 13, Werte 28 bis 36 (Motive 1 bis 9). `KARTE=265` in `fuss.html` verlinkt die Karten auf `/geschenke`; `jtc-karte-stil` in `kopf.html` zeigt die Karte ganz statt quadratisch beschnitten.
 - Kategorien: 12, 23 (Matcha), 24 (Uralte Teebäume, leer), 19, 15, 14, 25 (Make your own Tea, leer), 22. Leere Kategorien zeigt Odoo nicht (404), ihre Schubladen führen darum auf `/shop` und wechseln von selbst, sobald ein Tee darin veröffentlicht ist.
+- `kontakt.qweb.xml` = Seite 43 `/contactus`. Jeder Text steht dort in vier Sprachen (de, fr, en, it) direkt im Code, es braucht keinen Import. Die Vorlage von Odoo (Seite 3, gleiche Adresse) bleibt als Rückweg: Seite 43 eine andere Adresse geben. Das Formular schickt an die E-Mail der Firma in Odoo.
+- `jtc-nachtrag` in `kopf.html` lässt «gemäss Kalkulation» beim Gewicht von acht Tees weg und übersetzt zwei Wörter der Gutscheine. Nach dem nächsten Übersetzungsimport (Beschriebe ohne Zusatz, richtige Quelltexte in `quellen.json`) entfernen.
+- `/terms` zeigt das Feld `invoice_terms_html` der Firma: ein Verweis auf die AGB in vier Sprachen.
 - Attribut 9 Teecharakter, 11 «Worauf haben Sie heute Lust?», 10 Empfindung ausgeblendet, Zeilen archiviert.
 - **Alles über einen Tee kommt aus seinem Produktblatt**, es gibt keine Listen mit Produktnummern mehr. Teecharakter = Attribut 9, Lust = Attribut 11, Jahreszeit = Attribut 12 (je Wert eine eigene Zeile, sonst muss die Kundschaft wählen). Stern = zuerst im Karussell. Kategorie 22 = Zubehör, kommt nicht ins Karussell.
 - Das Symbol wird aus dem Namen erkannt (`REGELN` in `tees.qweb.xml`), Stichwörter «Symbol: …» gehen vor. Ohne Treffer ein Teeblatt. Ein eigenes Foto ersetzt das Symbol.
