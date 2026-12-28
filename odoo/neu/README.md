@@ -22,7 +22,8 @@
 - Das Symbol wird aus dem Namen erkannt (`REGELN` in `tees.qweb.xml`), Stichwörter «Symbol: …» gehen vor. Ohne Treffer ein Teeblatt. Ein eigenes Foto ersetzt das Symbol.
 - «Ausverkauft» erscheint, wenn der Bestand verfolgt wird, der Weiterverkauf aus ist und nichts mehr verfügbar ist.
 - `t-call` nur mit Attribut aufrufen (`modus="'karussell'"`); `t-set` im Inneren kommt nicht an. Wer den Namen der Seite 41 ändert, ändert auch ihren Schlüssel: danach `key` wieder auf `website.jtc_tees` setzen, sonst antworten Startseite und Finde mit Fehler 500.
-- Die Daten bleiben im Browser fünf Minuten gespeichert.
+- Die Daten bleiben im Browser eine Minute gespeichert. `fuss.html` ruft `/tee-daten?frisch=1` auf: ohne Parameter behält Odoo die Seite bis zu einer Stunde, «Ausverkauft» käme und ginge dann zu spät. Startseite und «Finden Sie Ihren Tee» behält Odoo weiterhin bis zu einer Stunde.
+- Tee von Hand ausverkaufen: im Produktblatt, Reiter E-Commerce, «Verkaufen, wenn nicht vorrätig» ausschalten. Wirkt nur bei Bestand 0.
 - Sobald ein Preis über 0 gesetzt ist, erscheinen Preis und Warenkorb-Knopf von selbst. Bei Preis 0 verhindert Odoo den Kauf (Website, `prevent_sale` mit `zero_price`): im Shop steht «Preis folgt», auf der Teeseite «Kontaktieren Sie uns» (Link `contact_us_link_url`, muss `/contactus` sein, `/Kontakt` gibt es nicht).
 - Jahreszeiten auf «Finden Sie Ihren Tee» kommen aus dem Attribut Jahreszeit im Produktblatt, nicht aus dem Seitentext.
 - Karussell: `DAUER` in `fuss.html` und `30s` in `stil.css` gemeinsam ändern.
