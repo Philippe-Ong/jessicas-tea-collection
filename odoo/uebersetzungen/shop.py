@@ -1,5 +1,85 @@
 """Übersetzungen der Produktblätter, Menüs, Kategorien und Filter: deutscher Text, dann fr, en, it."""
 NAMEN = {
+"Dian Hong Schwarztee mit Roxburghii": ("Thé noir Dian Hong au roxburghii", "Dian Hong black tea with roxburghii", "Tè nero Dian Hong con roxburghii"),
+"Tian Mi Mi – Rosen-Schwarztee": ("Tian Mi Mi – Thé noir à la rose", "Tian Mi Mi – Rose black tea", "Tian Mi Mi – Tè nero alla rosa"),
+"Jasmin Sheng Pu-Er-Tee": ("Thé Pu-Erh Sheng au jasmin", "Jasmine Sheng Pu-erh tea", "Tè Pu-Erh Sheng al gelsomino"),
+"Rosen Shu Pu-Er-Tee – Mini-Teekuchen": ("Thé Pu-Erh Shu à la rose – Mini-galettes", "Rose Shu Pu-erh tea – Mini tea cakes", "Tè Pu-Erh Shu alla rosa – Mini panetti"),
+"Bai He – Dian Hong Schwarztee mit Lilienblüten": ("Bai He – Thé noir Dian Hong aux fleurs de lys", "Bai He – Dian Hong black tea with lily flowers", "Bai He – Tè nero Dian Hong ai fiori di giglio"),
+"Nuo Mi Xiang – Shu Pu-Er-Tee mit Reisduft": ("Nuo Mi Xiang – Thé Pu-Erh Shu au parfum de riz", "Nuo Mi Xiang – Shu Pu-erh tea with rice aroma", "Nuo Mi Xiang – Tè Pu-Erh Shu al profumo di riso"),
+"Jasmin-Weisstee – Mini-Teekuchen": ("Thé blanc au jasmin – Mini-galettes", "Jasmine white tea – Mini tea cakes", "Tè bianco al gelsomino – Mini panetti"),
+"Nuo Xiang – Shu Pu-Er-Tee aus alten Teebäumen (Tuocha)": ("Nuo Xiang – Thé Pu-Erh Shu de théiers anciens (Tuocha)", "Nuo Xiang – Shu Pu-erh tea from ancient tea trees (Tuocha)", "Nuo Xiang – Tè Pu-Erh Shu da alberi antichi (Tuocha)"),
+"Qing Gan – Shu Pu-Er-Tee mit grüner Mandarine": ("Qing Gan – Thé Pu-Erh Shu à la mandarine verte", "Qing Gan – Shu Pu-erh tea with green mandarin", "Qing Gan – Tè Pu-Erh Shu al mandarino verde"),
+"Rosen Shu Pu-Er-Tee – Mini Tuocha": ("Thé Pu-Erh Shu à la rose – Mini Tuocha", "Rose Shu Pu-erh tea – Mini Tuocha", "Tè Pu-Erh Shu alla rosa – Mini Tuocha"),
+"Nuo Xiang – Shu Pu-Er Dragon Balls": ("Nuo Xiang – Dragon Balls de Pu-Erh Shu", "Nuo Xiang – Shu Pu-erh Dragon Balls", "Nuo Xiang – Dragon Balls di Pu-Erh Shu"),
+"Huang Ju – Shu Pu-Er-Tee mit Chrysanthemen": ("Huang Ju – Thé Pu-Erh Shu au chrysanthème", "Huang Ju – Shu Pu-erh tea with chrysanthemum", "Huang Ju – Tè Pu-Erh Shu al crisantemo"),
+"Chen Pi – Weisser Tee mit Mandarinenschale (Teetäfelchen)": ("Chen Pi – Thé blanc à l'écorce de mandarine (tablettes)", "Chen Pi – White tea with mandarin peel (tea tablets)", "Chen Pi – Tè bianco con scorza di mandarino (tavolette)"),
+"Jasmin Shu Pu-Er-Tee – Mini Tuocha": ("Thé Pu-Erh Shu au jasmin – Mini Tuocha", "Jasmine Shu Pu-erh tea – Mini Tuocha", "Tè Pu-Erh Shu al gelsomino – Mini Tuocha"),
+"Mu Dan – Shu Pu-Er-Tee mit Pfingstrosen": ("Mu Dan – Thé Pu-Erh Shu à la pivoine", "Mu Dan – Shu Pu-erh tea with peony", "Mu Dan – Tè Pu-Erh Shu alla peonia"),
+"Jasmin Shu Pu-Er-Tee aus alten Teebäumen – Mini Tuocha": ("Thé Pu-Erh Shu de théiers anciens au jasmin – Mini Tuocha", "Jasmine Shu Pu-erh tea from ancient tea trees – Mini Tuocha", "Tè Pu-Erh Shu da alberi antichi al gelsomino – Mini Tuocha"),
+"Ci Li Yun Bai – Weisser Tee mit Roxburghii": ("Ci Li Yun Bai – Thé blanc au roxburghii", "Ci Li Yun Bai – White tea with roxburghii", "Ci Li Yun Bai – Tè bianco con roxburghii"),
+"Mo Li Long Zhu – Jasmin Sheng Pu-Er Dragon Balls": ("Mo Li Long Zhu – Dragon Balls de Pu-Erh Sheng au jasmin", "Mo Li Long Zhu – Jasmine Sheng Pu-erh Dragon Balls", "Mo Li Long Zhu – Dragon Balls di Pu-Erh Sheng al gelsomino"),
+"Mo Li Xiang Pian – Jasmin-Weisstee aus alten Teebäumen": ("Mo Li Xiang Pian – Thé blanc de théiers anciens au jasmin", "Mo Li Xiang Pian – Jasmine white tea from ancient tea trees", "Mo Li Xiang Pian – Tè bianco da alberi antichi al gelsomino"),
+"Chrysanthemen Sheng Pu-Er Dragon Balls": ("Dragon Balls de Pu-Erh Sheng au chrysanthème", "Chrysanthemum Sheng Pu-erh Dragon Balls", "Dragon Balls di Pu-Erh Sheng al crisantemo"),
+"Rosen Sheng Pu-Er Dragon Balls": ("Dragon Balls de Pu-Erh Sheng à la rose", "Rose Sheng Pu-erh Dragon Balls", "Dragon Balls di Pu-Erh Sheng alla rosa"),
+"Jiang Jiang Hao – Ingwer-Schwarztee": ("Jiang Jiang Hao – Thé noir au gingembre", "Jiang Jiang Hao – Ginger black tea", "Jiang Jiang Hao – Tè nero allo zenzero"),
+"He Ye Shu Tuo – Shu Pu-Er-Tee mit Lotusblatt": ("He Ye Shu Tuo – Thé Pu-Erh Shu à la feuille de lotus", "He Ye Shu Tuo – Shu Pu-erh tea with lotus leaf", "He Ye Shu Tuo – Tè Pu-Erh Shu con foglia di loto"),
+"Jin Dian – Klassischer Shu Pu-Er-Tee (Tuocha)": ("Jin Dian – Thé Pu-Erh Shu classique (Tuocha)", "Jin Dian – Classic Shu Pu-erh tea (Tuocha)", "Jin Dian – Tè Pu-Erh Shu classico (Tuocha)"),
+"Shu Pu-Er-Tee-Extrakt mit Litschi-Geschmack": ("Extrait de thé Pu-Erh Shu, goût litchi", "Shu Pu-erh tea extract with lychee flavour", "Estratto di tè Pu-Erh Shu al gusto di litchi"),
+"Menghai – Sheng Pu-Er-Tee mit Reisduft": ("Menghai – Thé Pu-Erh Sheng au parfum de riz", "Menghai – Sheng Pu-erh tea with rice aroma", "Menghai – Tè Pu-Erh Sheng al profumo di riso"),
+"Huang Jing – Shu Pu-Er-Tee mit Salomonssiegel": ("Huang Jing – Thé Pu-Erh Shu au sceau-de-Salomon", "Huang Jing – Shu Pu-erh tea with Solomon's seal", "Huang Jing – Tè Pu-Erh Shu al sigillo di Salomone"),
+"Li Zhi – Schwarztee aus alten Teebäumen mit Litschi-Aroma": ("Li Zhi – Thé noir de théiers anciens, arôme de litchi", "Li Zhi – Black tea from ancient tea trees with lychee flavour", "Li Zhi – Tè nero da alberi antichi all'aroma di litchi"),
+"Mo Li Gan Bai – Jasmin-Weisstee": ("Mo Li Gan Bai – Thé blanc au jasmin", "Mo Li Gan Bai – Jasmine white tea", "Mo Li Gan Bai – Tè bianco al gelsomino"),
+"Ka Fei Shu Niang – Shu Pu-Er-Tee mit Yunnan-Kaffee": ("Ka Fei Shu Niang – Thé Pu-Erh Shu au café du Yunnan", "Ka Fei Shu Niang – Shu Pu-erh tea with Yunnan coffee", "Ka Fei Shu Niang – Tè Pu-Erh Shu con caffè dello Yunnan"),
+"Dian Hong Schwarztee mit Chrysanthemen – Dragon Balls": ("Thé noir Dian Hong au chrysanthème – Dragon Balls", "Dian Hong black tea with chrysanthemum – Dragon Balls", "Tè nero Dian Hong al crisantemo – Dragon Balls"),
+"Dian Hong Schwarztee mit Lilien – Dragon Balls": ("Thé noir Dian Hong au lys – Dragon Balls", "Dian Hong black tea with lily – Dragon Balls", "Tè nero Dian Hong al giglio – Dragon Balls"),
+"Ci Li – Fengqing Schwarztee mit Roxburghii": ("Ci Li – Thé noir de Fengqing au roxburghii", "Ci Li – Fengqing black tea with roxburghii", "Ci Li – Tè nero di Fengqing con roxburghii"),
+"Jun Zui Jin Mi – Fengqing Dian Hong Schwarztee": ("Jun Zui Jin Mi – Thé noir Dian Hong de Fengqing", "Jun Zui Jin Mi – Fengqing Dian Hong black tea", "Jun Zui Jin Mi – Tè nero Dian Hong di Fengqing"),
+"Bo He Hong Cha – Minze-Schwarztee": ("Bo He Hong Cha – Thé noir à la menthe", "Bo He Hong Cha – Mint black tea", "Bo He Hong Cha – Tè nero alla menta"),
+"Dian Hong Schwarztee mit Zitrone": ("Thé noir Dian Hong au citron", "Dian Hong black tea with lemon", "Tè nero Dian Hong al limone"),
+"Ma Shang You Fu – Fengqing Schwarztee": ("Ma Shang You Fu – Thé noir de Fengqing", "Ma Shang You Fu – Fengqing black tea", "Ma Shang You Fu – Tè nero di Fengqing"),
+"Gui Hua Hong Cha – Osmanthus-Schwarztee": ("Gui Hua Hong Cha – Thé noir à l'osmanthus", "Gui Hua Hong Cha – Osmanthus black tea", "Gui Hua Hong Cha – Tè nero all'osmanto"),
+"Rosen-Schwarztee – Dragon Balls": ("Thé noir à la rose – Dragon Balls", "Rose black tea – Dragon Balls", "Tè nero alla rosa – Dragon Balls"),
+"Bing Dao Gan Bai – Weisser Tee": ("Bing Dao Gan Bai – Thé blanc", "Bing Dao Gan Bai – White tea", "Bing Dao Gan Bai – Tè bianco"),
+"Bai Mu Dan – Weisse Pfingstrose": ("Bai Mu Dan – Pivoine blanche", "Bai Mu Dan – White Peony", "Bai Mu Dan – Peonia bianca"),
+"Gui Hua Nai Bai – Bai Mu Dan mit Osmanthus": ("Gui Hua Nai Bai – Bai Mu Dan à l'osmanthus", "Gui Hua Nai Bai – Bai Mu Dan with osmanthus", "Gui Hua Nai Bai – Bai Mu Dan all'osmanto"),
+"Bing Dao – Weisser Tee Dragon Balls": ("Bing Dao – Dragon Balls de thé blanc", "Bing Dao – White tea Dragon Balls", "Bing Dao – Dragon Balls di tè bianco"),
+"Bai Long Xu Gong – Weisser Tee": ("Bai Long Xu Gong – Thé blanc", "Bai Long Xu Gong – White tea", "Bai Long Xu Gong – Tè bianco"),
+"Bai Yue Guang – Weisser Mondlicht-Tee": ("Bai Yue Guang – Thé blanc clair de lune", "Bai Yue Guang – White moonlight tea", "Bai Yue Guang – Tè bianco al chiaro di luna"),
+"Gu Shu Bai Cha – Weisser Tee aus alten Teebäumen": ("Gu Shu Bai Cha – Thé blanc de théiers anciens", "Gu Shu Bai Cha – White tea from ancient tea trees", "Gu Shu Bai Cha – Tè bianco da alberi antichi"),
+"Gao Shan Bai Cha – Hochland-Weisstee Dragon Balls": ("Gao Shan Bai Cha – Dragon Balls de thé blanc d'altitude", "Gao Shan Bai Cha – High-mountain white tea Dragon Balls", "Gao Shan Bai Cha – Dragon Balls di tè bianco d'altura"),
+"Bai Hao Yin Zhen – Silbernadeln Dragon Balls": ("Bai Hao Yin Zhen – Dragon Balls Aiguilles d'argent", "Bai Hao Yin Zhen – Silver Needle Dragon Balls", "Bai Hao Yin Zhen – Dragon Balls Aghi d'argento"),
+"Chen Pi – Weisser Tee mit Mandarinenschale (Teekuchen)": ("Chen Pi – Thé blanc à l'écorce de mandarine (galettes)", "Chen Pi – White tea with mandarin peel (tea cakes)", "Chen Pi – Tè bianco con scorza di mandarino (panetti)"),
+"Yue Guang Bai – Mondlicht-Weisstee Dragon Balls": ("Yue Guang Bai – Dragon Balls de thé blanc clair de lune", "Yue Guang Bai – Moonlight white tea Dragon Balls", "Yue Guang Bai – Dragon Balls di tè bianco al chiaro di luna"),
+"Ban Zhang Qing Zhuan – Sheng Pu-Er Teebrick": ("Ban Zhang Qing Zhuan – Brique de Pu-Erh Sheng", "Ban Zhang Qing Zhuan – Sheng Pu-erh tea brick", "Ban Zhang Qing Zhuan – Mattonella di Pu-Erh Sheng"),
+"Ka Fei Pu-Er – Shu Pu-Er-Tee mit Kaffee": ("Ka Fei Pu-Er – Thé Pu-Erh Shu au café", "Ka Fei Pu-Er – Shu Pu-erh tea with coffee", "Ka Fei Pu-Er – Tè Pu-Erh Shu al caffè"),
+"Bing Dao – Shu Pu-Er-Tee aus alten Teebäumen": ("Bing Dao – Thé Pu-Erh Shu de théiers anciens", "Bing Dao – Shu Pu-erh tea from ancient tea trees", "Bing Dao – Tè Pu-Erh Shu da alberi antichi"),
+"Xiao Hu Sai – Sheng Pu-Er Dragon Balls": ("Xiao Hu Sai – Dragon Balls de Pu-Erh Sheng", "Xiao Hu Sai – Sheng Pu-erh Dragon Balls", "Xiao Hu Sai – Dragon Balls di Pu-Erh Sheng"),
+"Xi Gui Gu Shu – Sheng Pu-Er-Tee aus alten Teebäumen": ("Xi Gui Gu Shu – Thé Pu-Erh Sheng de théiers anciens", "Xi Gui Gu Shu – Sheng Pu-erh tea from ancient tea trees", "Xi Gui Gu Shu – Tè Pu-Erh Sheng da alberi antichi"),
+"Xiao Qing Gan – Gereifter Shu Pu-Er-Tee mit Mandarinenschale": ("Xiao Qing Gan – Thé Pu-Erh Shu affiné à l'écorce de mandarine", "Xiao Qing Gan – Ripened Shu Pu-erh tea with mandarin peel", "Xiao Qing Gan – Tè Pu-Erh Shu maturato con scorza di mandarino"),
+"Gu Shu Long Zhu – Sheng Pu-Er aus alten Teebäumen": ("Gu Shu Long Zhu – Pu-Erh Sheng de théiers anciens", "Gu Shu Long Zhu – Sheng Pu-erh from ancient tea trees", "Gu Shu Long Zhu – Pu-Erh Sheng da alberi antichi"),
+"Nuo Xiang – Sheng Pu-Er Dragon Balls mit Reisduft": ("Nuo Xiang – Dragon Balls de Pu-Erh Sheng au parfum de riz", "Nuo Xiang – Sheng Pu-erh Dragon Balls with rice aroma", "Nuo Xiang – Dragon Balls di Pu-Erh Sheng al profumo di riso"),
+"Gu Chun – Yiwu Shu Pu-Er-Tee aus alten Teebäumen": ("Gu Chun – Thé Pu-Erh Shu de Yiwu, théiers anciens", "Gu Chun – Yiwu Shu Pu-erh tea from ancient tea trees", "Gu Chun – Tè Pu-Erh Shu di Yiwu da alberi antichi"),
+"Bing Dao Gan – Sheng Pu-Er-Tee": ("Bing Dao Gan – Thé Pu-Erh Sheng", "Bing Dao Gan – Sheng Pu-erh tea", "Bing Dao Gan – Tè Pu-Erh Sheng"),
+"Bing Dao – Shu Pu-Er-Tee mit Bambusduft": ("Bing Dao – Thé Pu-Erh Shu au parfum de bambou", "Bing Dao – Shu Pu-erh tea with bamboo aroma", "Bing Dao – Tè Pu-Erh Shu al profumo di bambù"),
+"Bing Dao – Sheng Pu-Er-Tee mit Bambusduft": ("Bing Dao – Thé Pu-Erh Sheng au parfum de bambou", "Bing Dao – Sheng Pu-erh tea with bamboo aroma", "Bing Dao – Tè Pu-Erh Sheng al profumo di bambù"),
+"Fengqing Dian Hong – Schwarztee Dragon Balls": ("Fengqing Dian Hong – Dragon Balls de thé noir", "Fengqing Dian Hong – Black tea Dragon Balls", "Fengqing Dian Hong – Dragon Balls di tè nero"),
+"Huang Jin Bing – Goldener Sheng Pu-Er-Teekuchen": ("Huang Jin Bing – Galette dorée de Pu-Erh Sheng", "Huang Jin Bing – Golden Sheng Pu-erh tea cake", "Huang Jin Bing – Panetto dorato di Pu-Erh Sheng"),
+"Gu Shu Shu Pu-Er – Mini Tuocha": ("Gu Shu Pu-Erh Shu – Mini Tuocha", "Gu Shu Shu Pu-erh – Mini Tuocha", "Gu Shu Pu-Erh Shu – Mini Tuocha"),
+"Gu Shu Xue Ya – Sheng Pu-Er Dragon Balls": ("Gu Shu Xue Ya – Dragon Balls de Pu-Erh Sheng", "Gu Shu Xue Ya – Sheng Pu-erh Dragon Balls", "Gu Shu Xue Ya – Dragon Balls di Pu-Erh Sheng"),
+"Yiwu – Gereifter Shu Pu-Er-Tee": ("Yiwu – Thé Pu-Erh Shu affiné", "Yiwu – Ripened Shu Pu-erh tea", "Yiwu – Tè Pu-Erh Shu maturato"),
+"Jin Dian – Klassischer Sheng Pu-Er-Tee (Tuocha)": ("Jin Dian – Thé Pu-Erh Sheng classique (Tuocha)", "Jin Dian – Classic Sheng Pu-erh tea (Tuocha)", "Jin Dian – Tè Pu-Erh Sheng classico (Tuocha)"),
+"Zao Xiang – Shu Pu-Er-Tee mit Dattelduft": ("Zao Xiang – Thé Pu-Erh Shu au parfum de datte", "Zao Xiang – Shu Pu-erh tea with date aroma", "Zao Xiang – Tè Pu-Erh Shu al profumo di dattero"),
+"Qiao Mu – Sheng Pu-Er-Tee (Teebrick)": ("Qiao Mu – Thé Pu-Erh Sheng (brique)", "Qiao Mu – Sheng Pu-erh tea (tea brick)", "Qiao Mu – Tè Pu-Erh Sheng (mattonella)"),
+"Jin Dian – Shu Pu-Er-Tee mit Reisduft (Tuocha)": ("Jin Dian – Thé Pu-Erh Shu au parfum de riz (Tuocha)", "Jin Dian – Shu Pu-erh tea with rice aroma (Tuocha)", "Jin Dian – Tè Pu-Erh Shu al profumo di riso (Tuocha)"),
+"5 % Rabatt ab CHF 100": ("5 % de rabais dès CHF 100", "5% off from CHF 100", "5 % di sconto da CHF 100"),
+"Abholung (kostenlos)": ("Retrait (gratuit)", "Collection (free of charge)", "Ritiro (gratuito)"),
+"Abholung in Luzern (nach Terminvereinbarung)": ("Retrait à Lucerne (sur rendez-vous)", "Collection in Lucerne (by appointment)", "Ritiro a Lucerna (su appuntamento)"),
+"Abholung in Kriens (nach Terminvereinbarung)": ("Retrait à Kriens (sur rendez-vous)", "Collection in Kriens (by appointment)", "Ritiro a Kriens (su appuntamento)"),
+"Digitaler Geschenkgutschein CHF 20.–": ("Bon cadeau digital CHF 20.–", "Digital gift voucher CHF 20.–", "Buono regalo digitale CHF 20.–"),
+"Digitaler Geschenkgutschein CHF 30.–": ("Bon cadeau digital CHF 30.–", "Digital gift voucher CHF 30.–", "Buono regalo digitale CHF 30.–"),
+"Digitaler Geschenkgutschein CHF 50.–": ("Bon cadeau digital CHF 50.–", "Digital gift voucher CHF 50.–", "Buono regalo digitale CHF 50.–"),
+"Digitaler Geschenkgutschein CHF 75.–": ("Bon cadeau digital CHF 75.–", "Digital gift voucher CHF 75.–", "Buono regalo digitale CHF 75.–"),
+"Digitaler Geschenkgutschein CHF 100.–": ("Bon cadeau digital CHF 100.–", "Digital gift voucher CHF 100.–", "Buono regalo digitale CHF 100.–"),
 "Botschaftskarte": ("Carte à message", "Message card", "Biglietto con messaggio"),
 "Chrysanthemenblüten": ("Fleurs de chrysanthème", "Chrysanthemum flowers", "Fiori di crisantemo"),
 "Rote Rosenblüten": ("Fleurs de rose rouge", "Red rose blossoms", "Fiori di rosa rossa"),
@@ -116,7 +196,8 @@ STICHWOERTER = {
 "Gepresster Tee": ("Thé pressé", "Pressed tea", "Tè pressato"),
 "Loser Tee": ("Thé en vrac", "Loose tea", "Tè sfuso"),
 }
-TITEL = ("Inhalt", "Zutaten", "Zubereitung"), {"Inhalt": ("Contenu", "Contents", "Contenuto"), "Zutaten": ("Ingrédients", "Ingredients", "Ingredienti"), "Zubereitung": ("Préparation", "Preparation", "Preparazione")}
+TITEL = ("Inhalt", "Zutaten", "Zubereitung"), {"Inhalt": ("Contenu", "Contents", "Contenuto"), "Zutaten": ("Ingrédients", "Ingredients", "Ingredienti"), "Zubereitung": ("Préparation", "Preparation", "Preparazione"),
+"Teebasis / Zutaten": ("Base de thé / Ingrédients", "Tea base / Ingredients", "Base di tè / Ingredienti"), "Zubereitungsempfehlung": ("Conseil de préparation", "Brewing recommendation", "Consiglio di preparazione")}
 ZUTATEN = {
 "100 % Amerikanischer Ginseng- (Panax Quinquefolius) getrocknete Wurzelscheiben": ("100 % ginseng américain (Panax quinquefolius), tranches de racine séchées", "100% American ginseng (Panax quinquefolius), dried root slices", "100 % ginseng americano (Panax quinquefolius), fette di radice essiccate"),
 "100 % Chrysanthemenknospen (Chrysanthemum Buds)": ("100 % boutons de chrysanthème", "100% chrysanthemum buds", "100 % boccioli di crisantemo"),
@@ -172,6 +253,7 @@ ZUTATEN = {
 }
 # Zubereitung: Satz für Satz ersetzt, längste Stücke zuerst
 ZUBEREITUNG = [
+("In heissem Wasser auflösen. Dosierung gemäss Herstellerangaben beachten.", "Dissoudre dans de l'eau chaude. Respecter le dosage indiqué par le fabricant.", "Dissolve in hot water. Follow the manufacturer's dosage instructions.", "Sciogliere in acqua calda. Rispettare il dosaggio indicato dal produttore."),
 ("1 Teebeutel mit 500 ml Wasser 30 Minuten zugedeckt leicht köcheln lassen. Nur den Aufguss trinken.", "Laisser frémir 1 sachet dans 500 ml d'eau pendant 30 minutes à couvert. Boire uniquement l'infusion.", "Simmer 1 tea bag gently in 500 ml of water, covered, for 30 minutes. Drink only the infusion.", "Lasciar sobbollire 1 bustina in 500 ml d'acqua per 30 minuti con il coperchio. Bere solo l'infuso."),
 ("1 Beutel / 300 ml, mit ca. 90 °C Wasser aufgiessen", "1 sachet pour 300 ml, verser de l'eau à env. 90 °C", "1 tea bag per 300 ml, pour on water at approx. 90 °C", "1 bustina per 300 ml, versare acqua a ca. 90 °C"),
 ("1 Teebeutel mit 300 ml kochendem Wasser aufgiessen", "Verser 300 ml d'eau bouillante sur 1 sachet", "Pour 300 ml of boiling water over 1 tea bag", "Versare 300 ml di acqua bollente su 1 bustina"),
@@ -199,6 +281,9 @@ ZUBEREITUNG = [
 ]
 import re
 _MUSTER = [
+(r"1 Portion mit (250–300 ml) Wasser \((.+?)\) aufgiessen", ("Verser \\1 d'eau (\\2) sur 1 portion", "Pour \\1 of water (\\2) over 1 portion", "Versare \\1 d'acqua (\\2) su 1 porzione")),
+(r"1 Mini-Teekuchen mit (250–300 ml) Wasser \((.+?)\) aufgiessen", ("Verser \\1 d'eau (\\2) sur 1 mini-galette", "Pour \\1 of water (\\2) over 1 mini tea cake", "Versare \\1 d'acqua (\\2) su 1 mini panetto")),
+(r"Ca\. 5–6 g vom Teekuchen/Teebrick mit (250–300 ml) Wasser \((.+?)\) aufgiessen", ("Verser \\1 d'eau (\\2) sur env. 5–6 g de la galette ou de la brique", "Pour \\1 of water (\\2) over approx. 5–6 g of the tea cake or brick", "Versare \\1 d'acqua (\\2) su ca. 5–6 g del panetto o della mattonella")),
 (r"1 Teebeutel mit 300 ml Wasser \((.+?)\) (?:übergiessen|aufgiessen)", ("Verser 300 ml d'eau (\\1) sur 1 sachet", "Pour 300 ml of water (\\1) over 1 tea bag", "Versare 300 ml d'acqua (\\1) su 1 bustina")),
 (r"20 g mit 300 ml Wasser \((.+?)\) übergiessen", ("Verser 300 ml d'eau (\\1) sur 20 g", "Pour 300 ml of water (\\1) over 20 g", "Versare 300 ml d'acqua (\\1) su 20 g")),
 (r"Warm: (.+? °C) Wasser", ("Chaud : eau à \\1", "Hot: water at \\1", "Caldo: acqua a \\1")),
@@ -207,19 +292,68 @@ _MUSTER = [
 ]
 def zubereitung(de, i):
     t = de
-    for m, z in _MUSTER[:3]: t = re.sub(m, z[i], t)
+    for m, z in _MUSTER[:6]: t = re.sub(m, z[i], t)
     for z in ZUBEREITUNG: t = t.replace(z[0], z[i + 1])
-    for m, z in _MUSTER[3:]: t = re.sub(m, z[i], t)
+    for m, z in _MUSTER[6:]: t = re.sub(m, z[i], t)
     return t
+# Zutaten der Yunnan-Tees: Teebasis + Zusatz ("Basis, Zusatz", "Basis mit Duft", "Basis, Zusatz; Duft")
+_BASIS = {
+"Dian Hong Schwarztee": ("Thé noir Dian Hong", "Dian Hong black tea", "Tè nero Dian Hong"),
+"Schwarztee": ("Thé noir", "Black tea", "Tè nero"),
+"Sheng Pu-Er-Tee": ("Thé Pu-Erh Sheng", "Sheng Pu-erh tea", "Tè Pu-Erh Sheng"),
+"Sheng Pu-Er-Tee (roher Pu-Er-Tee)": ("Thé Pu-Erh Sheng (Pu-Erh cru)", "Sheng Pu-erh tea (raw Pu-erh)", "Tè Pu-Erh Sheng (Pu-Erh crudo)"),
+"Shu Pu-Er-Tee": ("Thé Pu-Erh Shu", "Shu Pu-erh tea", "Tè Pu-Erh Shu"),
+"Shu Pu-Er-Tee-Extrakt": ("Extrait de thé Pu-Erh Shu", "Shu Pu-erh tea extract", "Estratto di tè Pu-Erh Shu"),
+"Weisser Tee": ("Thé blanc", "White tea", "Tè bianco"),
+"Weisser Tee (Bai Mu Dan)": ("Thé blanc (Bai Mu Dan)", "White tea (Bai Mu Dan)", "Tè bianco (Bai Mu Dan)"),
+"Weisser Tee (Bai Hao Yin Zhen)": ("Thé blanc (Bai Hao Yin Zhen)", "White tea (Bai Hao Yin Zhen)", "Tè bianco (Bai Hao Yin Zhen)"),
+}
+_ALT = (" de théiers anciens", " from ancient tea trees", " da alberi antichi")
+_ZUSATZ = {
+"Chrysanthemenblüten": ("fleurs de chrysanthème", "chrysanthemum flowers", "fiori di crisantemo"),
+"Dattelduft": ("parfum de datte", "date aroma", "profumo di dattero"),
+"Ingwer": ("gingembre", "ginger", "zenzero"),
+"Jasmin": ("jasmin", "jasmine", "gelsomino"),
+"Jasminblüten": ("fleurs de jasmin", "jasmine blossoms", "fiori di gelsomino"),
+"Kaffee": ("café", "coffee", "caffè"),
+"Kaffeebohnen": ("grains de café", "coffee beans", "chicchi di caffè"),
+"Lilienblüten": ("fleurs de lys", "lily flowers", "fiori di giglio"),
+"Lotusblatt": ("feuille de lotus", "lotus leaf", "foglia di loto"),
+"Osmanthusblüten": ("fleurs d'osmanthus", "osmanthus flowers", "fiori di osmanto"),
+"Pfingstrosenblüten": ("fleurs de pivoine", "peony flowers", "fiori di peonia"),
+"Rosenblüten": ("fleurs de rose", "rose blossoms", "fiori di rosa"),
+"Roxburghii-Frucht (Rosa roxburghii)": ("fruit de roxburghii (Rosa roxburghii)", "roxburghii fruit (Rosa roxburghii)", "frutto di roxburghii (Rosa roxburghii)"),
+"Salomonssiegel (Polygonatum)": ("sceau-de-Salomon (Polygonatum)", "Solomon's seal (Polygonatum)", "sigillo di Salomone (Polygonatum)"),
+"getrocknete Mandarinenschale": ("écorce de mandarine séchée", "dried mandarin peel", "scorza di mandarino essiccata"),
+"grüne Mandarinenschale": ("écorce de mandarine verte", "green mandarin peel", "scorza di mandarino verde"),
+"mit Bambusduft": ("au parfum de bambou", "with bamboo aroma", "al profumo di bambù"),
+"mit Dattelduft": ("au parfum de datte", "with date aroma", "al profumo di dattero"),
+"mit Duft nach Klebreis": ("au parfum de riz gluant", "with sticky rice aroma", "al profumo di riso glutinoso"),
+"mit Klebreisduft": ("au parfum de riz gluant", "with sticky rice aroma", "al profumo di riso glutinoso"),
+"mit Litschi-Aroma": ("à l'arôme de litchi", "with lychee flavour", "all'aroma di litchi"),
+"mit Litschi-Geschmack": ("au goût de litchi", "with lychee flavour", "al gusto di litchi"),
+"mit Minzaroma": ("à l'arôme de menthe", "with mint flavour", "all'aroma di menta"),
+"mit Osmanthusduft": ("au parfum d'osmanthus", "with osmanthus aroma", "al profumo di osmanto"),
+"mit Zitronengeschmack": ("au goût de citron", "with lemon flavour", "al gusto di limone"),
+}
+def zutaten(text, i):
+    if text in ZUTATEN: return ZUTATEN[text][i]
+    kopf, *rest = re.split(r"(, |; | (?=mit ))", text)
+    basis = re.sub(r" (aus|von) alten Teebäumen$", "", kopf)
+    if basis not in _BASIS or any(z not in _ZUSATZ for z in rest[1::2]): return None
+    return _BASIS[basis][i] + (_ALT[i] if basis != kopf else "") + "".join(t + _ZUSATZ[z][i] for t, z in zip(rest[::2], rest[1::2]))
 def absatz(term, i):
     """Ein Absatz des Produktbeschriebs, z. B. <strong>Zutaten</strong><br>…"""
+    m = re.fullmatch(r"Digitaler Geschenkgutschein mit einem Guthaben von (CHF .*)\.", term)
+    if m: return ("Bon cadeau digital avec un avoir de %s.", "Digital gift voucher with a balance of %s.", "Buono regalo digitale con un credito di %s.")[i] % m[1]
     if term in KURZ: return KURZ[term][i]
-    m = re.fullmatch(r"<strong>(Inhalt|Zutaten|Zubereitung)</strong><br>(.*)", term, re.S)
+    m = re.fullmatch(r"<strong>(Inhalt|Teebasis / Zutaten|Zutaten|Zubereitungsempfehlung|Zubereitung)</strong><br>(.*)", term, re.S)
     if not m: return None
     k, text = m.groups()
+    if text.startswith("60 g (gem"): return "<strong>%s</strong><br>60 g %s" % (TITEL[1][k][i], ("(selon calcul)", "(as calculated)", "(secondo calcolo)")[i])
     if k == "Inhalt": neu = re.sub(r"(\d),(\d)", r"\1.\2", text) if i == 1 else text
-    elif k == "Zutaten":
-        if text not in ZUTATEN: return None
-        neu = ZUTATEN[text][i]
+    elif k.endswith("Zutaten"):
+        neu = zutaten(text, i)
+        if not neu: return None
     else: neu = zubereitung(text, i)
     return "<strong>%s</strong><br>%s" % (TITEL[1][k][i], neu)

@@ -11,6 +11,7 @@ def nb(t, i):
     return t
 def finde(seite, term):
     if term in seiten.G: return seiten.G[term]
+    if seiten.gutschein(term): return seiten.gutschein(term)
     S = seiten.S[seite]
     if "=" + term in S: return S["=" + term]
     if term in S: return S[term]
@@ -23,9 +24,11 @@ NAMEN = {
     "product.public.category": {12: "Klassische Tees", 23: "Matcha", 24: "Uralte Teebäume & Teegeschichten", 19: "Mini-Teekuchen & Dragon Balls", 15: "Blüten-, Früchte- & Kräutertees", 14: "Gefriergetrocknete Früchtetees", 25: "Make your own Tea", 22: "Zubehör"},
     "product.attribute": {9: "Teecharakter", 11: "Worauf haben Sie heute Lust?", 12: "Jahreszeit", 13: "Motiv"},
     "product.attribute.value": {21: "Heiss", 1: "Warm", 3: "Neutral", 2: "Kühl", 22: "Kalt", 12: "Ein genussvoller Start in den Morgen", 13: "Fruchtiger Teegenuss", 14: "Duftende Blütenaromen", 15: "Würzig & aromatisch", 16: "Mild & fein", 17: "Kräftig & intensiv", 18: "Erfrischender Teegenuss", 19: "Eine gemütliche Auszeit", 20: "Tee nach fünf Jahreszeiten", 23: "Frühling", 24: "Sommer", 25: "Spätsommer", 26: "Herbst", 27: "Winter"},
+    "delivery.carrier": {2: "Abholung in Luzern (nach Terminvereinbarung)", 3: "Abholung in Kriens (nach Terminvereinbarung)"},
+    "loyalty.program": {2: "5 % Rabatt ab CHF 100"},
     "product.tag": {51: "Teebeutel", 52: "Gefriergetrocknete Früchte", 53: "Gepresster Tee", 54: "Loser Tee"},
 }
-WOERTER = {"website.menu": shop.MENUES, "product.public.category": shop.KATEGORIEN, "product.attribute": shop.ATTRIBUTE, "product.attribute.value": shop.WERTE, "product.tag": shop.STICHWOERTER}
+WOERTER = {"delivery.carrier": shop.NAMEN, "loyalty.program": shop.NAMEN, "website.menu": shop.MENUES, "product.public.category": shop.KATEGORIEN, "product.attribute": shop.ATTRIBUTE, "product.attribute.value": shop.WERTE, "product.tag": shop.STICHWOERTER}
 def xid(modell, nr): return "jtc_%s_%s" % (modell.replace(".", "_"), nr)
 def zeilen(q):
     """(Art, Modell, Feld, id, Quelle, (fr, en, it))"""
@@ -45,6 +48,7 @@ def zeilen(q):
         for t in p["terms"]: yield "model_terms", "product.template", "description_ecommerce", nr, t, [shop.absatz(t, i) for i in range(3)]
     for modell, d in NAMEN.items():
         for nr, de in d.items(): yield "model", modell, "name", nr, de, WOERTER[modell][de]
+    yield "model", "loyalty.reward", "description", 2, "5 % Rabatt ab CHF 100", shop.NAMEN["5 % Rabatt ab CHF 100"]
 def main(quelle, ziel):
     Z = list(zeilen(json.load(open(quelle)))); os.makedirs(ziel, exist_ok=True)
     def datei(name, kopf, reihen):
