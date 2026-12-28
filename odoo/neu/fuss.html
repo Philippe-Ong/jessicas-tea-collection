@@ -3,6 +3,18 @@
 .siegel.heiss,.jtc-s.h{background:#53261a;color:#fff}.siegel.kalt,.jtc-s.c{background:#dfe5c3;color:#2a3a1c}
 .jtc .teeliste a.h{background:#ecd8cd}.jtc .teeliste a.c{background:#f0f3e2}
 .jtc-aus{position:absolute;left:8px;top:8px;z-index:2;padding:4px 10px;border-radius:4px;background:#13261d;color:#fff;font-size:15px;line-height:1.3}
+.jtc .teeliste.bilder{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.jtc .teeliste.bilder li{display:flex;min-width:0}
+.jtc .teeliste.bilder a{flex:1;min-width:0;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border:1px solid #dce3da;border-radius:7px;background:#fff;box-shadow:0 3px 12px rgba(20,48,34,.04)}
+.jtc .teeliste.bilder a:hover,.jtc .teeliste.bilder a:focus-visible{border-color:#698c75;box-shadow:0 4px 18px rgba(20,48,34,.12)}
+.jtc .teeliste.bilder .bild{position:relative;display:block;aspect-ratio:1;background:#fff}
+.jtc .teeliste.bilder .bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jtc .teeliste.bilder .siegel{position:absolute;right:10px;bottom:10px}
+.jtc .teeliste.bilder .angaben{display:flex;flex-direction:column;gap:7px;padding:13px 14px 15px;font-size:14px;line-height:1.3;color:#496352}
+.jtc .teeliste.bilder strong{font-size:17px;font-weight:600;color:#18392c;overflow-wrap:anywhere}
+.jtc .teeliste.bilder+.knopf{margin-top:22px}
+@media(max-width:900px){.jtc .teeliste.bilder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.jtc .teeliste.bilder{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jtc .teeliste.bilder .angaben{padding:12px 10px}.jtc .teeliste.bilder strong{font-size:16px}}
 .jtc .jtc-zeit{font-size:22px;margin:22px 0 10px}
 .motive a{display:block;border-radius:4px}.motive a:hover img,.motive a:focus-visible img{border-color:#13261d!important}
 </style>
@@ -11,7 +23,7 @@
 "use strict";
 // Alles über die Tees (Teecharakter, Symbole, Foto, ausverkauft) kommt aus den Produktblättern in Odoo, über die Seite /tee-daten
 var D=null,NATUR={h:"heiss",w:"warm",n:"neutral",k:"kuehl",c:"kalt"},FOTO="https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/";
-var FUSS="<div>\n<div><img src=\"https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/logo.webp\" alt=\"\"/><h2>Jessica's Tea Collection<\/h2><p>[[Löwencenter, 5. Stock]]<br/>Zürichstrasse 7<br/>[[6004 Luzern]]<br/>[[Schweiz]]<\/p><\/div>\n<div><h2>[[Kontakt]]<\/h2><ul><li>[[E-Mail]]: <a href=\"mailto:info@jessicasteacollection.ch\">info@jessicasteacollection.ch<\/a><\/li><li>[[Telefon]]: <a href=\"tel:+41787164303\">078 716 43 03<\/a><\/li><li>WhatsApp: <a href=\"https://wa.me/41787164303\" target=\"_blank\" rel=\"noopener\">wa.me/41787164303<\/a><\/li><\/ul><\/div>\n<div><h2>[[Informationen]]<\/h2><ul><li><a href=\"/teewissen\">[[Teewissen]]<\/a><\/li><li><a href=\"/allergie-hinweis\">[[Allergie-Hinweise]]<\/a><\/li><li><a href=\"/bestellung-versand\">[[Bestellung, Zahlung und Versand]]<\/a><\/li><li><a href=\"/abholung\">[[Abholung]]<\/a><\/li><li><a href=\"/treueprogramm\">[[Treueprogramm]]<\/a><\/li><li><a href=\"/ruckgabe\">[[Rückgabe]]<\/a><\/li><li><a href=\"/agb\">[[AGB]]<\/a><\/li><li><a href=\"/datenschutz\">[[Datenschutz]]<\/a><\/li><li><a href=\"/impressum\">[[Impressum]]<\/a><\/li><\/ul><\/div>\n<div><h2>[[Hinweis]]<\/h2><p>[[Unsere Tees sind Lebensmittel und ersetzen keine ärztliche oder therapeutische Behandlung.]]<\/p><\/div>\n<\/div>",CHARAKTER="<section class=\"jtc charakter\" aria-label=\"[[Energetischer Teecharakter]]\"><h2>[[Energetischer Teecharakter]]<\/h2><ol><li class=\"heiss\"><span class=\"sy sy-heiss\" aria-hidden=\"true\"><\/span><span>[[Heiss]]<\/span><\/li><li class=\"warm\"><span class=\"sy sy-warm\" aria-hidden=\"true\"><\/span><span>[[Warm]]<\/span><\/li><li class=\"neutral\"><span class=\"sy sy-neutral\" aria-hidden=\"true\"><\/span><span>[[Neutral]]<\/span><\/li><li class=\"kuehl\"><span class=\"sy sy-kuehl\" aria-hidden=\"true\"><\/span><span>[[Kühl]]<\/span><\/li><li class=\"kalt\"><span class=\"sy sy-kalt\" aria-hidden=\"true\"><\/span><span>[[Kalt]]<\/span><\/li><\/ol><\/section>";
+var FUSS="<div>\n<div><img src=\"https://cdn.jsdelivr.net/gh/Philippe-Ong/jessicas-tea-collection@18434ad8e470a833aeaa02643228c31fd08d6f01/odoo/fotos/web/logo.webp\" alt=\"\"/><h2>Jessica's Tea Collection<\/h2><p>c/o TCM jessica huang<br/>[[Löwencenter, 5. Stock]]<br/>Zürichstrasse 7<br/>[[6004 Luzern]]<br/>[[Schweiz]]<\/p><\/div>\n<div><h2>[[Kontakt]]<\/h2><ul><li>[[E-Mail]]: <a href=\"mailto:info@jessicasteacollection.ch\">info@jessicasteacollection.ch<\/a><\/li><li>[[Telefon]]: <a href=\"tel:+41787164303\">078 716 43 03<\/a><\/li><li>WhatsApp: <a href=\"https://wa.me/41787164303\" target=\"_blank\" rel=\"noopener\">wa.me/41787164303<\/a><\/li><\/ul><\/div>\n<div><h2>[[Informationen]]<\/h2><ul><li><a href=\"/teewissen\">[[Teewissen]]<\/a><\/li><li><a href=\"/allergie-hinweis\">[[Allergie-Hinweise]]<\/a><\/li><li><a href=\"/bestellung-versand\">[[Bestellung, Zahlung und Versand]]<\/a><\/li><li><a href=\"/abholung\">[[Abholung]]<\/a><\/li><li><a href=\"/treueprogramm\">[[Treueprogramm]]<\/a><\/li><li><a href=\"/ruckgabe\">[[Rückgabe]]<\/a><\/li><li><a href=\"/agb\">[[AGB]]<\/a><\/li><li><a href=\"/datenschutz\">[[Datenschutz]]<\/a><\/li><li><a href=\"/impressum\">[[Impressum]]<\/a><\/li><\/ul><\/div>\n<div><h2>[[Hinweis]]<\/h2><p>[[Unsere Tees sind Lebensmittel und ersetzen keine ärztliche oder therapeutische Behandlung.]]<\/p><\/div>\n<\/div>",CHARAKTER="<section class=\"jtc charakter\" aria-label=\"[[Energetischer Teecharakter]]\"><h2>[[Energetischer Teecharakter]]<\/h2><ol><li class=\"heiss\"><span class=\"sy sy-heiss\" aria-hidden=\"true\"><\/span><span>[[Heiss]]<\/span><\/li><li class=\"warm\"><span class=\"sy sy-warm\" aria-hidden=\"true\"><\/span><span>[[Warm]]<\/span><\/li><li class=\"neutral\"><span class=\"sy sy-neutral\" aria-hidden=\"true\"><\/span><span>[[Neutral]]<\/span><\/li><li class=\"kuehl\"><span class=\"sy sy-kuehl\" aria-hidden=\"true\"><\/span><span>[[Kühl]]<\/span><\/li><li class=\"kalt\"><span class=\"sy sy-kalt\" aria-hidden=\"true\"><\/span><span>[[Kalt]]<\/span><\/li><\/ol><\/section>";
 // Übersetzungen der Texte in diesem Skript; der deutsche Text ist der Schlüssel. In doppelten eckigen Klammern: wird übersetzt
 var SPRACHE=(document.documentElement.lang||"de").slice(0,2),W={
 fr:{"pro Karte. Klicken Sie auf eine Karte, um sie zu bestellen.":"par carte. Cliquez sur une carte pour la commander.","Search...":"Rechercher…","Tee-Geschenke":"Coffrets de thé","Products":"Tous les thés","Shopping Cart":"Panier","Wir verwenden Cookies, um Ihnen eine sichere und benutzerfreundliche Website zu bieten. Weitere Informationen finden Sie in unserer":"Nous utilisons des cookies pour vous proposer un site sûr et agréable à utiliser. Pour en savoir plus, consultez notre","Datenschutzerklärung.":"déclaration de protection des données.","Nur essentielle":"Essentiels uniquement","Ich stimme zu":"J'accepte","Kontakt":"Contact","Teewissen":"L'univers du thé","Allergie-Hinweise":"Informations sur les allergies","Bestellung, Zahlung und Versand":"Commande, paiement et livraison","Abholung":"Retrait sur place","Treueprogramm":"Programme de fidélité","Datenschutz":"Protection des données","Energetischer Teecharakter":"Caractère énergétique du thé","Heiss":"Chaud","Warm":"Tiède","Neutral":"Neutre","Kühl":"Frais","Kalt":"Froid","AGB":"Conditions générales de vente","Impressum":"Mentions légales","Rückgabe":"Retours","E-Mail":"E-mail","Telefon":"Téléphone","Informationen":"Informations","Hinweis":"Remarque","Unsere Tees sind Lebensmittel und ersetzen keine ärztliche oder therapeutische Behandlung.":"Nos thés sont des denrées alimentaires et ne remplacent pas un traitement médical ou thérapeutique.","Löwencenter, 5. Stock":"Löwencenter, 5e étage","6004 Luzern":"6004 Lucerne","Schweiz":"Suisse","Ausverkauft":"Épuisé","Preis folgt":"Prix à venir","Versand jeden Montag.":"Envoi chaque lundi.","Automatischen Wechsel anhalten":"Arrêter le défilement automatique","Automatischen Wechsel starten":"Démarrer le défilement automatique"},
@@ -25,7 +37,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.tex
 function tee(u){var m=/-(\d+)(?:[?#].*)?$/.exec(u||"");return m&&D?D[m[1]]||null:null}
 function lesen(h){var d={};new DOMParser().parseFromString(h,"text/html").querySelectorAll("#jtc-daten i").forEach(function(i){var x=i.dataset;d[x.id]={id:+x.id,n:x.n||"",sy:x.sy.split(" "),f:x.f,foto:!!x.foto,zub:!!x.zub,aus:!!x.aus}});return d}
 // Daten fünf Minuten behalten, damit nicht jede Seite sie neu lädt
-function daten(){if(!document.querySelector(".oe_product,#product_detail"))return;var k="jtc-daten",a=null;try{a=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+function daten(){if(!document.querySelector(".oe_product,#product_detail,details[name=lust] .teeliste"))return;var k="jtc-daten",a=null;try{a=JSON.parse(sessionStorage.getItem(k))}catch(e){}
 if(a&&Date.now()-a.z<300000){D=lesen(a.h);return los()}
 fetch("/tee-daten").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){D=lesen(h);try{sessionStorage.setItem(k,JSON.stringify({z:Date.now(),h:h}))}catch(e){}los()}).catch(function(){})}
 function sy(n){return el("span","sy sy-"+n)}
@@ -81,10 +93,48 @@ document.querySelectorAll("header .o_force_ltr").forEach(function(x){if(x.textCo
 var c=document.querySelector("#website_cookies_bar");if(!c||c.dataset.jtc)return;c.dataset.jtc=1;var n,i=document.createTreeWalker(c,4);while(n=i.nextNode()){var x=n.data.replace(/\s+/g," ").trim();if(W[x])n.data=" "+W[x]+" "}}
 // In «Teewissen» steht noch der alte Titel; hier ersetzt, weil ein Schreiben der Seite über MCP alle Übersetzungen löschen würde
 function charakter(){var s=t_("Energetischer Teecharakter");document.querySelectorAll("section.charakter").forEach(function(c){var h=c.querySelector("h2");if(h&&h.textContent!==s){h.textContent=s;c.setAttribute("aria-label",s)}})}
-function los(){reste();shop();produkt();preis();fuss();karussell();karten();charakter()}
+// Teelisten auf «Finden Sie Ihren Tee»: jeder Tee als Karte mit dem Foto aus seinem Produktblatt, wie auf /tee-nach-jahreszeiten. Ohne Foto das gezeichnete Etikett
+var CHAR={h:"Heiss",w:"Warm",n:"Neutral",k:"Kühl",c:"Kalt"};
+function bilder(){document.querySelectorAll("details[name=lust] .teeliste a").forEach(function(a){var m=/-(\d+)(?:[?#].*)?$/.exec(a.getAttribute("href"));if(!m)return;
+if(!a.dataset.jtc){a.dataset.jtc=1;a.closest(".teeliste").classList.add("bilder");var s=a.querySelector(".siegel"),b=el("span","bild"),i=el("img"),g=el("span","angaben"),n=CHAR[a.className];
+i.loading="lazy";i.alt="";i.src="/web/image/product.template/"+m[1]+"/image_512";b.appendChild(i);if(s)b.appendChild(s);g.appendChild(el("strong","",a.textContent.trim()));if(n)g.appendChild(el("span","",t_(n)));a.replaceChildren(b,g)}
+var t=D&&D[m[1]],f=a.querySelector(".bild>img");if(t&&!t.foto&&f)f.replaceWith(etikett(t))})}
+function los(){reste();bilder();shop();produkt();preis();fuss();karussell();karten();charakter()}
 function start(){los();rubrik();daten()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 addEventListener("load",rubrik);addEventListener("hashchange",rubrik);
 new MutationObserver(function(m){if(m.some(function(x){return x.addedNodes.length}))los()}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
+<style id="jtc-drawer-seasons-style">
+#jahreszeiten .jtc-drawer-seasons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0}
+#jahreszeiten .jtc-drawer-seasons a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 8px;background:#f4f6f1;border:1px solid #b6c7b8;border-radius:5px;color:#16382b;font-weight:600;text-decoration:none;text-align:center;line-height:1.25}
+#jahreszeiten .jtc-drawer-seasons a:hover,#jahreszeiten .jtc-drawer-seasons a:focus-visible{background:#03251a;color:#fff;border-color:#03251a}
+#jahreszeiten .jtc-drawer-seasons .sy{display:inline-block;flex:none;width:22px;height:22px}
+@media(max-width:700px){#jahreszeiten .jtc-drawer-seasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script id="jtc-drawer-seasons">
+(function(){
+function connectSeasons(){
+  var url=location.pathname.replace(/\/finde-deinen-tee\/?$/,"/tee-nach-jahreszeiten");
+  if(url===location.pathname)return;
+  var content=document.querySelector("details#jahreszeiten > .inhalt");
+  if(!content||content.querySelector(".jtc-drawer-seasons"))return;
+  var items=content.querySelectorAll("ul.jahr > li");
+  if(items.length!==5)return;
+  var keys=["fruehling","sommer","spaetsommer","herbst","winter"];
+  var nav=document.createElement("nav");
+  nav.className="jtc-drawer-seasons";
+  nav.setAttribute("aria-label",document.querySelector("details#jahreszeiten > summary").textContent.trim());
+  Array.prototype.forEach.call(items,function(item,i){
+    var a=document.createElement("a");
+    a.href=url+"?jahreszeit="+keys[i]+"#jahreszeiten-menue";
+    Array.prototype.forEach.call(item.childNodes,function(node){a.appendChild(node.cloneNode(true))});
+    nav.appendChild(a);
+  });
+  content.replaceChildren(nav);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",connectSeasons,{once:true});else connectSeasons();
 })();
 </script>

@@ -19,6 +19,8 @@
 - `/terms` zeigt das Feld `invoice_terms_html` der Firma: ein Verweis auf die AGB in vier Sprachen.
 - Attribut 9 Teecharakter, 11 «Worauf haben Sie heute Lust?», 10 Empfindung ausgeblendet, Zeilen archiviert.
 - **Alles über einen Tee kommt aus seinem Produktblatt**, es gibt keine Listen mit Produktnummern mehr. Teecharakter = Attribut 9, Lust = Attribut 11, Jahreszeit = Attribut 12 (je Wert eine eigene Zeile, sonst muss die Kundschaft wählen). Stern = zuerst im Karussell. Kategorie 22 = Zubehör, kommt nicht ins Karussell.
+- «Finden Sie Ihren Tee» zeigt jeden Tee als Karte mit dem Foto aus dem Produktblatt: `bilder()` in `fuss.html` baut die Liste aus `tees.qweb.xml` im Browser um. So bleibt Seite 41 unberührt; ein Schreiben über MCP würde ihre Übersetzungen ersetzen. Tees ohne Foto erhalten das gezeichnete Etikett.
+- `jtc-drawer-seasons` in `fuss.html` ersetzt in der Schublade «Tee nach fünf Jahreszeiten» die Listen durch fünf Links auf `/tee-nach-jahreszeiten`.
 - Das Symbol wird aus dem Namen erkannt (`REGELN` in `tees.qweb.xml`), Stichwörter «Symbol: …» gehen vor. Ohne Treffer ein Teeblatt. Ein eigenes Foto ersetzt das Symbol.
 - «Ausverkauft» erscheint, wenn der Bestand verfolgt wird, der Weiterverkauf aus ist und nichts mehr verfügbar ist.
 - `t-call` nur mit Attribut aufrufen (`modus="'karussell'"`); `t-set` im Inneren kommt nicht an. Wer den Namen der Seite 41 ändert, ändert auch ihren Schlüssel: danach `key` wieder auf `website.jtc_tees` setzen, sonst antworten Startseite und Finde mit Fehler 500.
