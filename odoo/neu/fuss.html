@@ -83,6 +83,10 @@ var d=new DOMParser().parseFromString(h,"text/html"),v=d.querySelector("#product
 w.querySelectorAll("img").forEach(function(i){var o=[].filter.call(d.querySelectorAll("input[data-slug]"),function(x){return x.dataset.valueName===i.alt})[0];if(!o)return;
 var a=el("a");a.href=new URL(r.url).pathname+"?"+o.dataset.slug.replace("/","=");i.before(a);a.appendChild(i);n++});
 if(n&&v)w.previousElementSibling.textContent+=" CHF "+parseFloat(v.textContent.replace(",",".")).toFixed(2)+" "+t_("pro Karte. Klicken Sie auf eine Karte, um sie zu bestellen.")})}).catch(function(){})}
+// Geschenkverpackung auf /geschenke: die erste Zeile der Preisliste führt zum Produktblatt, solange es veröffentlicht ist
+var VERPACKUNG=183;
+function verpackung(){var z=document.querySelector("#geschenk-einleitung ul li");if(!z||z.dataset.jtc||document.body.classList.contains("editor_enable"))return;z.dataset.jtc=1;
+fetch(PFAD+"/shop/geschenkverpackung-"+VERPACKUNG).then(function(r){if(!r.ok)return;var a=el("a");a.href=new URL(r.url).pathname;a.style.textDecoration="underline";a.append.apply(a,[].slice.call(z.childNodes));z.appendChild(a)}).catch(function(){})}
 // Link auf eine Rubrik (#fruchtig) öffnet sie
 function rubrik(){var d=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView()}}
 // Texte von Odoo, die nur deutsch oder englisch vorliegen: Seitentitel und Cookie-Hinweis
@@ -99,7 +103,7 @@ function bilder(){document.querySelectorAll("details[name=lust] .teeliste a").fo
 if(!a.dataset.jtc){a.dataset.jtc=1;a.closest(".teeliste").classList.add("bilder");var s=a.querySelector(".siegel"),b=el("span","bild"),i=el("img"),g=el("span","angaben"),n=CHAR[a.className];
 i.loading="lazy";i.alt="";i.src="/web/image/product.template/"+m[1]+"/image_512";b.appendChild(i);if(s)b.appendChild(s);g.appendChild(el("strong","",a.textContent.trim()));if(n)g.appendChild(el("span","",t_(n)));a.replaceChildren(b,g)}
 var t=D&&D[m[1]],f=a.querySelector(".bild>img");if(t&&!t.foto&&f)f.replaceWith(etikett(t))})}
-function los(){reste();bilder();shop();produkt();preis();fuss();karussell();karten();charakter()}
+function los(){reste();bilder();shop();produkt();preis();fuss();karussell();karten();verpackung();charakter()}
 function start(){los();rubrik();daten()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 addEventListener("load",rubrik);addEventListener("hashchange",rubrik);

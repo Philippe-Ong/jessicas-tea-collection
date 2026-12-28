@@ -81,6 +81,7 @@ NAMEN = {
 "Digitaler Geschenkgutschein CHF 75.–": ("Bon cadeau digital CHF 75.–", "Digital gift voucher CHF 75.–", "Buono regalo digitale CHF 75.–"),
 "Digitaler Geschenkgutschein CHF 100.–": ("Bon cadeau digital CHF 100.–", "Digital gift voucher CHF 100.–", "Buono regalo digitale CHF 100.–"),
 "Botschaftskarte": ("Carte à message", "Message card", "Biglietto con messaggio"),
+"Geschenkverpackung": ("Emballage cadeau", "Gift wrapping", "Confezione regalo"),
 "Chrysanthemenblüten": ("Fleurs de chrysanthème", "Chrysanthemum flowers", "Fiori di crisantemo"),
 "Rote Rosenblüten": ("Fleurs de rose rouge", "Red rose blossoms", "Fiori di rosa rossa"),
 "Amerikanischer Ginseng": ("Ginseng américain", "American ginseng", "Ginseng americano"),
@@ -143,6 +144,7 @@ NAMEN = {
 }
 KURZ = {  # description_sale; auch als ganzer Absatz im Beschrieb
 "Gefriergetrocknete Mischung · 20 g": ("Mélange lyophilisé · 20 g", "Freeze-dried blend · 20 g", "Miscela liofilizzata · 20 g"),
+"Wir verpacken Ihren Tee auf Wunsch liebevoll als Geschenk. Legen Sie pro Geschenk eine Geschenkverpackung in den Warenkorb.": ("Sur demande, nous emballons votre thé avec soin. Ajoutez au panier un emballage cadeau par cadeau.", "On request, we lovingly wrap your tea as a gift. Add one gift wrapping per gift to your basket.", "Su richiesta confezioniamo con cura il suo tè come regalo. Aggiunga al carrello una confezione regalo per ogni regalo."),
 "30 x 1,5 g / 45 g · TB25": (None, "30 x 1.5 g / 45 g · TB25", None),
 "30 x 3,5 g / 105 g · TB03": (None, "30 x 3.5 g / 105 g · TB03", None),
 }
