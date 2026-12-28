@@ -180,6 +180,8 @@ S = {
 "TCM ist für mich": ("Pour moi, la MTC n'est pas une médecine étrangère et exotique, mais une sagesse humaine et intemporelle. Et le thé en est l'expression la plus douce et la plus accessible : la MTC à boire.", "For me, TCM is not a foreign, exotic medicine but a timeless, human wisdom. And tea is its gentlest, most accessible expression – TCM to drink.", "Per me la MTC non è una medicina straniera ed esotica, ma una saggezza umana e senza tempo. E il tè ne è l'espressione più dolce e accessibile: la MTC da bere."),
 },
 "geschenke": {
+"Digitale Geschenkgutscheine": ("Bons cadeaux digitaux", "Digital gift vouchers", "Buoni regalo digitali"),
+"Ab CHF 20.–. Nach": ("Dès CHF 20.–. Après le paiement, vous recevez le code du bon par e-mail et pouvez l'offrir à votre tour. Il s'utilise dans le panier, en une ou plusieurs commandes.", "From CHF 20.–. After payment you receive the voucher code by email and can pass it on as a gift. It is redeemed in the shopping cart, over several orders if you wish.", "Da CHF 20.–. Dopo il pagamento riceve il codice del buono per e-mail e può regalarlo. Si utilizza nel carrello, anche in più ordini."),
 "Botschaftskarten": ("Cartes à message", "Message cards", "Biglietti con messaggio"),
 "Neun Motive zur Auswahl.": ("Neuf motifs au choix.", "Nine designs to choose from.", "Nove motivi a scelta."),
 "Tee-Geschenke &amp; kleine": ("Coffrets de thé &amp; petites attentions", "Tea gifts &amp; little treats", "Regali di tè &amp; piccoli pensieri"),
@@ -296,3 +298,9 @@ META_TEXT = {
 "startseite": ("Tees in kleiner Menge und hoher Qualität, ausgewählt von Jessica Huang, TCM-Therapeutin in Luzern.", "Des thés de haute qualité en petites quantités, choisis par Jessica Huang, thérapeute en MTC à Lucerne.", "High-quality teas in small quantities, selected by Jessica Huang, TCM therapist in Lucerne.", "Tè di alta qualità in piccole quantità, scelti da Jessica Huang, terapista MTC a Lucerna."),
 "finde-deinen-tee": ("Worauf haben Sie heute Lust? Entdecken Sie Ihren persönlichen Teegenuss.", "De quoi avez-vous envie aujourd'hui ? Découvrez le thé qui vous correspond.", "What are you in the mood for today? Discover the tea that suits you.", "Di cosa ha voglia oggi? Scopra il tè più adatto a lei."),
 }
+# Gutscheinkarten auf /geschenke: der ganze Link ist für Odoo ein Begriff
+import re as _re
+def gutschein(term):
+    if "/shop/digitaler-geschenkgutschein-" not in term: return None
+    w = (("Guthaben", "Avoir de", "Balance", "Credito"), ("Auswählen", "Choisir", "Select", "Scegliere"))
+    return tuple(_re.sub("Guthaben|Auswählen", lambda m: next(z[i] for z in w if z[0] == m.group()), term) for i in (1, 2, 3))

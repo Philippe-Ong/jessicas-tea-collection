@@ -11,6 +11,7 @@ def nb(t, i):
     return t
 def finde(seite, term):
     if term in seiten.G: return seiten.G[term]
+    if seiten.gutschein(term): return seiten.gutschein(term)
     S = seiten.S[seite]
     if "=" + term in S: return S["=" + term]
     if term in S: return S[term]
